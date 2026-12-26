@@ -1,5 +1,7 @@
 "use client";
 
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import gsap from "gsap";
 import { useEffect, useRef, useState } from "react";
 import { designProcess as steps } from "@/lib/content";
 import { ArrowRight } from "./icons";
@@ -13,6 +15,8 @@ const CAMERA = 1100;
 const MIDDLE = 165;
 const VIEW = { left: -40, width: 1360, height: 350 };
 const TURN_MS = 900;
+/** Where the held section sits, just under the header */
+const TOP = 96;
 const LIGHT = [-0.36, -0.62, 0.7];
 
 type Rgb = [number, number, number];
@@ -59,6 +63,47 @@ export default function DesignProcess() {
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const spin = useRef(spinAt(0));
 
+  const track = useRef<HTMLDivElement>(null);
+  const journey = useRef<ScrollTrigger | null>(null);
+
+  // On a screen with room for it, the section holds still and the scroll walks
+  // through the steps.
+  useEffect(() => {
+    const box = track.current;
+    const stage = box?.firstElementChild as HTMLElement | undefined;
+    if (!box || !stage) return;
+    gsap.registerPlugin(ScrollTrigger);
+    const media = gsap.matchMedia();
+    media.add("(min-width: 1101px) and (prefers-reduced-motion: no-preference)", () => {
+      box.dataset.held = "true";
+      const room = window.innerHeight - TOP;
+      if (stage.offsetHeight > room) {
+        delete box.dataset.held;
+        return;
+      }
+      box.style.height = `${stage.offsetHeight + window.innerHeight * 1.8}px`;
+      journey.current = ScrollTrigger.create({
+        trigger: box,
+        start: `top ${TOP}px`,
+        end: () => `+=${box.offsetHeight - stage.offsetHeight}`,
+        onUpdate: ({ progress }) => setActive(Math.min(steps.length - 1, Math.floor(progress * steps.length))),
+      });
+      return () => {
+        journey.current?.kill();
+        journey.current = null;
+        delete box.dataset.held;
+        box.style.height = "";
+      };
+    });
+    return () => media.revert();
+  }, []);
+
+  const go = (step: number) => {
+    const held = journey.current;
+    if (!held) return setActive(step);
+    window.scrollTo({ top: held.start + ((held.end - held.start) * (step + 0.5)) / steps.length, behavior: "smooth" });
+  };
+
   // Rolls the gems round to the next facet each time the step changes.
   useEffect(() => {
     const from = spin.current;
@@ -96,110 +141,112 @@ export default function DesignProcess() {
     }[event.key];
     if (target === undefined) return;
     event.preventDefault();
-    setActive(target);
+    go(target);
     tabs.current[target]?.focus();
   };
 
   const next = (active + 1) % steps.length;
 
   return (
-    <div className="process">
-      <div className="process-stage">
-        <svg viewBox={`${VIEW.left} 0 ${VIEW.width} ${VIEW.height}`} aria-hidden="true">
-          <defs>
-            <radialGradient id="process-shade">
-              <stop offset="0" stopColor="#231815" stopOpacity="0.26" />
-              <stop offset="1" stopColor="#231815" stopOpacity="0" />
-            </radialGradient>
-          </defs>
-          <ellipse cx="320" cy="336" rx="230" ry="13" fill="url(#process-shade)" />
-          <ellipse cx="960" cy="336" rx="230" ry="13" fill="url(#process-shade)" />
+    <div ref={track} className="process-track">
+      <div className="process">
+        <div className="process-stage">
+          <svg viewBox={`${VIEW.left} 0 ${VIEW.width} ${VIEW.height}`} aria-hidden="true">
+            <defs>
+              <radialGradient id="process-shade">
+                <stop offset="0" stopColor="#231815" stopOpacity="0.26" />
+                <stop offset="1" stopColor="#231815" stopOpacity="0" />
+              </radialGradient>
+            </defs>
+            <ellipse cx="320" cy="336" rx="230" ry="13" fill="url(#process-shade)" />
+            <ellipse cx="960" cy="336" rx="230" ry="13" fill="url(#process-shade)" />
+            {steps.map((step, index) => (
+              <g
+                key={step.title}
+                ref={(el) => {
+                  halves.current[index] = el;
+                }}
+                className="process-gem"
+                data-active={index === active}
+                strokeWidth="0.8"
+                strokeLinejoin="round"
+              >
+                {facets(index, spinAt(0)).map((facet, i) => (
+                  <polygon
+                    key={i}
+                    points={facet.points}
+                    fill={facet.fill}
+                    stroke={facet.fill}
+                    visibility={facet.visible ? "visible" : "hidden"}
+                  />
+                ))}
+              </g>
+            ))}
+          </svg>
+          <div className="process-points" role="tablist" aria-label="Steps of my design process" onKeyDown={onKeyDown}>
+            <span className="process-marker" style={{ left: pointAt(active) }} aria-hidden="true" />
+            {steps.map((step, index) => (
+              <button
+                key={step.title}
+                ref={(el) => {
+                  tabs.current[index] = el;
+                }}
+                type="button"
+                role="tab"
+                id={`step-${index}`}
+                aria-controls={`step-panel-${index}`}
+                aria-selected={index === active}
+                aria-label={step.title}
+                tabIndex={index === active ? 0 : -1}
+                className="process-point"
+                style={{ left: pointAt(index) }}
+                onClick={() => go(index)}
+              >
+                <span>{index + 1}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Every panel sits in the same place, so the page never jumps. */}
+        <div className="process-panels">
           {steps.map((step, index) => (
-            <g
+            <div
               key={step.title}
-              ref={(el) => {
-                halves.current[index] = el;
-              }}
-              className="process-gem"
+              role="tabpanel"
+              id={`step-panel-${index}`}
+              aria-labelledby={`step-${index}`}
+              className="process-panel"
               data-active={index === active}
-              strokeWidth="0.8"
-              strokeLinejoin="round"
             >
-              {facets(index, spinAt(0)).map((facet, i) => (
-                <polygon
-                  key={i}
-                  points={facet.points}
-                  fill={facet.fill}
-                  stroke={facet.fill}
-                  visibility={facet.visible ? "visible" : "hidden"}
-                />
-              ))}
-            </g>
-          ))}
-        </svg>
-        <div className="process-points" role="tablist" aria-label="Steps of my design process" onKeyDown={onKeyDown}>
-          <span className="process-marker" style={{ left: pointAt(active) }} aria-hidden="true" />
-          {steps.map((step, index) => (
-            <button
-              key={step.title}
-              ref={(el) => {
-                tabs.current[index] = el;
-              }}
-              type="button"
-              role="tab"
-              id={`step-${index}`}
-              aria-controls={`step-panel-${index}`}
-              aria-selected={index === active}
-              aria-label={step.title}
-              tabIndex={index === active ? 0 : -1}
-              className="process-point"
-              style={{ left: pointAt(index) }}
-              onClick={() => setActive(index)}
-            >
-              <span>{index + 1}</span>
-            </button>
+              <div>
+                <h3>{step.title}</h3>
+                <p className="process-question">{step.question}</p>
+                <p className="lead">{step.text}</p>
+              </div>
+              <div className="process-lists">
+                {[
+                  { side: "For the user", items: step.user },
+                  { side: "For the business", items: step.business },
+                ].map(({ side, items }) => (
+                  <div key={side}>
+                    <h4>{side}</h4>
+                    <ul>
+                      {items.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </div>
           ))}
         </div>
+        <button type="button" className="button button-line process-next" onClick={() => go(next)}>
+          {next === 0 ? "Start again" : `Next: ${steps[next].title}`}{" "}
+          <ArrowRight />
+        </button>
       </div>
-
-      {/* Every panel sits in the same place, so the page never jumps. */}
-      <div className="process-panels">
-        {steps.map((step, index) => (
-          <div
-            key={step.title}
-            role="tabpanel"
-            id={`step-panel-${index}`}
-            aria-labelledby={`step-${index}`}
-            className="process-panel"
-            data-active={index === active}
-          >
-            <div>
-              <h3>{step.title}</h3>
-              <p className="process-question">{step.question}</p>
-              <p className="lead">{step.text}</p>
-            </div>
-            <div className="process-lists">
-              {[
-                { side: "For the user", items: step.user },
-                { side: "For the business", items: step.business },
-              ].map(({ side, items }) => (
-                <div key={side}>
-                  <h4>{side}</h4>
-                  <ul>
-                    {items.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
-      <button type="button" className="button button-line process-next" onClick={() => setActive(next)}>
-        {next === 0 ? "Start again" : `Next: ${steps[next].title}`}{" "}
-        <ArrowRight />
-      </button>
     </div>
   );
 }

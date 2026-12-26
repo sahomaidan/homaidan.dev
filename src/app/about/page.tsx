@@ -5,6 +5,7 @@ import Ghost from "@/components/Ghost";
 import Heading from "@/components/Heading";
 import SiteFooter from "@/components/SiteFooter";
 import SkillCard from "@/components/SkillCard";
+import { Words } from "@/components/Words";
 import { links, profile, skills } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -39,14 +40,11 @@ export default function About() {
           <div className="wrap section split">
             <Heading title="People" accent="before screens" />
             <div>
-              <p className="lead">
-                I believe in honesty, respect, fairness and taking responsibility for my actions. I approach things with empathy,
-                curiosity and careful thinking, and I’m naturally drawn to understanding people and what shapes the way they see the
-                world.
+              <p className="lead lit">
+                <Words>{"I believe in honesty, respect, fairness and taking responsibility for my actions. I approach things with empathy, curiosity and careful thinking, and I’m naturally drawn to understanding people and what shapes the way they see the world."}</Words>
               </p>
-              <p className="lead">
-                I’m persistent, I learn from every experience, even the difficult ones, and my goal is to keep growing and create work
-                I can genuinely be proud of.
+              <p className="lead lit">
+                <Words>{"I’m persistent, I learn from every experience, even the difficult ones, and my goal is to keep growing and create work I can genuinely be proud of."}</Words>
               </p>
             </div>
           </div>

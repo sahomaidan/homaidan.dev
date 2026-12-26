@@ -11,10 +11,10 @@ const art: Record<Slug, () => React.ReactNode> = {
   "pause-point": PausePointArt,
 };
 
-export default function ProjectCard({ project, wide = false }: { project: Project; wide?: boolean }) {
+export default function ProjectCard({ project, index }: { project: Project; index: number }) {
   const Art = art[project.slug];
   return (
-    <article className={`card tone-${project.tone}${wide ? " card-wide" : ""}`}>
+    <article className={`card tone-${project.tone}`} style={{ "--i": index } as React.CSSProperties}>
       <div className="card-art">
         <Art />
       </div>

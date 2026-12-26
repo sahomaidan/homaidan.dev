@@ -2,12 +2,13 @@ import Link from "next/link";
 import ExperienceList from "@/components/ExperienceList";
 import Ghost from "@/components/Ghost";
 import Heading from "@/components/Heading";
+import Marquee from "@/components/Marquee";
 import ProjectCard from "@/components/ProjectCard";
 import SiteFooter from "@/components/SiteFooter";
+import { Letters } from "@/components/Words";
 import { links, projects } from "@/lib/content";
 
 export default function Home() {
-  const [first, ...rest] = projects;
   return (
     <>
       <main id="main">
@@ -19,8 +20,8 @@ export default function Home() {
               size="hero"
               title={
                 <>
-                  Sarah <br />
-                  Homaidan
+                  <Letters>Sarah</Letters> <br />
+                  <Letters>Homaidan</Letters>
                 </>
               }
               accent={<>Software Engineer and UX&nbsp;Designer</>}
@@ -42,12 +43,13 @@ export default function Home() {
           </div>
         </section>
 
+        <Marquee />
+
         <section id="projects" className="wrap section">
           <Heading title="Selected" accent="Case Studies" />
           <div className="cards">
-            <ProjectCard project={first} wide />
-            {rest.map((p) => (
-              <ProjectCard key={p.slug} project={p} />
+            {projects.map((project, i) => (
+              <ProjectCard key={project.slug} project={project} index={i} />
             ))}
           </div>
         </section>

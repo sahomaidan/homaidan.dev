@@ -2,6 +2,7 @@ import Link from "next/link";
 import { projects, type Project, type Tone } from "@/lib/content";
 import Heading from "./Heading";
 import { ArrowDown, ArrowLarge, ArrowOut } from "./icons";
+import { Words } from "./Words";
 
 type Image = { src: string; width: number; height: number; alt: string };
 
@@ -129,7 +130,9 @@ export function Quote({ tone, who, children }: { tone: Tone; who: string; childr
   return (
     <section className={`tone-${tone}`}>
       <figure className="wrap section quote">
-        <blockquote>“{children}”</blockquote>
+        <blockquote className="lit">
+          <Words>{`“${children}”`}</Words>
+        </blockquote>
         <figcaption>{who}</figcaption>
       </figure>
     </section>

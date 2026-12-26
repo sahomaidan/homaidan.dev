@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { links, site } from "@/lib/content";
 import Ghost from "./Ghost";
 import Heading from "./Heading";
@@ -18,24 +19,44 @@ export default function SiteFooter({ invite = false }: { invite?: boolean }) {
             </a>
           </>
         )}
-        <div className="footer-bar">
+        <div className="footer-main">
           <a className="footer-logo" href="#top" aria-label="Homaidan.dev, back to top">
             <Logo />
           </a>
-          <p className="small footer-note">© 2026 {site.name}</p>
-          <a className="footer-link" href={links.linkedin} target="_blank" rel="noopener">
-            LinkedIn
-            <ArrowOut />
-          </a>
-          <a className="footer-link" href={links.github} target="_blank" rel="noopener">
-            GitHub
-            <ArrowOut />
-          </a>
-          {!invite && (
-            <a className="footer-link" href={`mailto:${links.email}`}>
-              Email
+          <nav className="footer-group" aria-labelledby="footer-pages">
+            <h2 id="footer-pages">Pages</h2>
+            <Link className="footer-link" href="/#projects">
+              Projects
+            </Link>
+            <Link className="footer-link" href="/about/">
+              About
+            </Link>
+            <Link className="footer-link" href="/contact/">
+              Contact
+            </Link>
+          </nav>
+          <div className="footer-group">
+            <h2>Connect</h2>
+            <a className="footer-link" href={links.linkedin} target="_blank" rel="noopener">
+              LinkedIn
+              <ArrowOut />
             </a>
-          )}
+            <a className="footer-link" href={links.github} target="_blank" rel="noopener">
+              GitHub
+              <ArrowOut />
+            </a>
+            {!invite && (
+              <a className="footer-link" href={`mailto:${links.email}`}>
+                Email
+              </a>
+            )}
+          </div>
+        </div>
+        <div className="footer-end">
+          <p>© 2026 {site.name}</p>
+          <a className="footer-link" href="#top">
+            Back to top
+          </a>
         </div>
       </div>
     </footer>
