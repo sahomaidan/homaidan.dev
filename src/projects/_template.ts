@@ -28,7 +28,8 @@ export const newProject: Project = {
     { label: "Tools", value: "" },
   ],
   screenshot: { src: asset("/projects/new-project.webp"), width: 1280, height: 960, alt: "What the screen shows" },
-  prototype: "https://www.figma.com/proto/...?node-id=...", // optional, shared with anyone who has the link
+  // optional: copy a file in prototypes/ and list the screens, what can be pressed and what the tour explains
+  // prototype: newProjectPrototype,
   glance: { need: "", approach: "", result: "" },
 
   challenge: { accent: "", text: [""] },

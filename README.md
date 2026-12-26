@@ -32,6 +32,7 @@ npm run build    # writes the static site to out/
 1. Copy `src/projects/_template.ts`, name it after the project and fill it in.
 2. Put its pictures in `public/projects/` and its cover in `public/covers/`.
 3. Add it to the top of the list in `src/projects/index.ts`. The list is newest first.
+4. For a working prototype, copy a file in `src/projects/prototypes/`. List each screen, the areas that can be pressed and the notes for the tour. Positions are pixels of the screen picture. The pictures go in `public/prototypes/<project>/`.
 
 Every project uses the same page: `src/components/CaseStudy.tsx`.
 

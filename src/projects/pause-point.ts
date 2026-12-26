@@ -1,4 +1,5 @@
 import { asset } from "@/lib/asset";
+import { pausePointPrototype } from "./prototypes/pause-point";
 import type { Project } from "./types";
 
 export const pausePoint: Project = {
@@ -34,7 +35,7 @@ export const pausePoint: Project = {
     height: 906,
     alt: "Four hand-drawn Pause Point screens: start, set your limit, notification and results for the week",
   },
-  prototype: "https://www.figma.com/proto/yLX7VGGXTEgQWi6OFZcJWM/Untitled?node-id=10-380",
+  prototype: pausePointPrototype,
   glance: {
     need: "Notice the time spent on Reels, and remember why the app was opened.",
     approach: "7 interviews with people who use Reels.",

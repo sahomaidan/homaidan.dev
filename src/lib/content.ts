@@ -21,7 +21,7 @@ export const experience = [
     dates: "Nov 2026 to Jan 2027",
     role: "UX Design Bootcamp Fellow",
     place: "General Assembly",
-    text: "User research, personas, user flows, prototypes and usability testing. Projects include EasyPick, a responsive grocery prototype based on 10 user interviews and refined after testing with 5 users, and a visitor app for Bahrain Fort.",
+    text: "User research, personas, user flows, prototypes and usability testing. Projects include EasyPick, a responsive grocery prototype based on 10 user interviews and refined after testing with 5 users, and a visitor website for Bahrain Fort based on 8 interviews at the site.",
   },
   {
     dates: "Jul 2026 to Aug 2026",

@@ -1,4 +1,5 @@
 import { asset } from "@/lib/asset";
+import { easyPickPrototype } from "./prototypes/easypick";
 import type { Project } from "./types";
 
 export const easyPick: Project = {
@@ -34,6 +35,7 @@ export const easyPick: Project = {
     height: 1080,
     alt: "EasyPick home page with offers that end this week and products in stock nearby",
   },
+  prototype: easyPickPrototype,
   glance: {
     need: "See the full price, with delivery, before checkout.",
     approach: "10 user interviews and 10 competitor reviews.",

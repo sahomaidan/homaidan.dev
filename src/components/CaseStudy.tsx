@@ -24,8 +24,8 @@ export default function CaseStudy({ project }: { project: Project }) {
     {
       id: "prototype",
       title: "Prototype",
-      part: project.prototype ? { accent: "try it here", text: ["The working prototype. Press play and use it like the real thing."] } : undefined,
-      below: project.prototype && <Prototype url={project.prototype} title={project.title} cover={project.card.cover} />,
+      part: project.prototype ? { accent: "press it, it works", text: ["The real screens, working on this page. Follow the tour to see the parts that matter and why they are there, or press the screens yourself."] } : undefined,
+      below: project.prototype && <Prototype prototype={project.prototype} title={project.title} kind={project.kind} cover={project.card.cover} />,
     },
     { id: "testing", title: "Testing", part: testing, below: testing?.image && <Browser title={project.title} image={testing.image} /> },
     { id: "next", title: "Next", part: next },
@@ -44,7 +44,7 @@ export default function CaseStudy({ project }: { project: Project }) {
             <Heading as="h1" size="hero" title={project.title} accent={project.tagline} />
             <p className="lead">{project.description}</p>
             {project.prototype && (
-              <a className="button button-fill" href="#prototype">
+              <a className={`button ${project.tone === "red" ? "button-cream" : "button-fill"}`} href="#prototype">
                 Try the prototype
               </a>
             )}
