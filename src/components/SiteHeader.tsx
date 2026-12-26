@@ -22,20 +22,17 @@ export default function SiteHeader() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
-  // On wide screens Contact is a button. In the small-screen menu every item
-  // is a plain link.
-  const items = (contactClass: string) =>
-    nav.map((n) => (
-      <Link
-        key={n.href}
-        href={n.href}
-        className={n.label === "Contact" ? contactClass : "nav-link"}
-        aria-current={path.startsWith(n.section) ? "page" : undefined}
-        onClick={() => setOpen(false)}
-      >
-        {n.label}
-      </Link>
-    ));
+  const items = nav.map((n) => (
+    <Link
+      key={n.href}
+      href={n.href}
+      className="nav-link"
+      aria-current={path.startsWith(n.section) ? "page" : undefined}
+      onClick={() => setOpen(false)}
+    >
+      {n.label}
+    </Link>
+  ));
 
   return (
     <header className="site-header">
@@ -44,7 +41,7 @@ export default function SiteHeader() {
           <AnimatedLogo />
         </Link>
         <nav className="site-nav" aria-label="Main">
-          {items("button button-line button-small")}
+          {items}
         </nav>
         <button
           type="button"
@@ -60,7 +57,7 @@ export default function SiteHeader() {
         </button>
       </div>
       <nav id="menu" className="wrap site-menu" aria-label="Menu" hidden={!open}>
-        {items("nav-link")}
+        {items}
       </nav>
     </header>
   );
