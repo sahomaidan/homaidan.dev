@@ -349,12 +349,8 @@ button { font: inherit; cursor: pointer; }
 .browser-bar b { flex: 1; max-width: 340px; margin-left: 14px; padding-inline: 14px; border-radius: 99px; background: rgb(245 239 198 / 0.14); font-weight: 500; line-height: 24px; }
 .section > .browser { margin-top: 44px; }
 
-/* The main screen, with the phone standing in front */
-.stage { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; margin-top: 44px; padding: 48px; }
-.stage > .zoom { margin-right: 28px; width: auto; }
-.stage .phone-stage { z-index: 1; }
-.stage > .browser + .phone-stage { margin-left: -72px; }
-.stage > .browser + .phone-stage .phone-hint { margin-left: 72px; }
+/* The main screen and the phone, side by side */
+.stage { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(32px, 4vw, 64px); align-items: center; margin-top: 44px; padding: 48px; }
 
 /* Screens: picture and words, always the same way round */
 .screens { display: grid; gap: 56px; margin-top: 64px; }
@@ -397,8 +393,6 @@ button { font: inherit; cursor: pointer; }
   .glance dl, .screen { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .section-nav ol { gap: 24px; }
   .stage { grid-template-columns: minmax(0, 1fr); gap: 28px; margin-inline: calc(var(--gutter) * -1); padding: 28px var(--gutter); }
-  .stage > .zoom { margin-right: 0; }
-  .stage > .browser + .phone-stage, .stage > .browser + .phone-stage .phone-hint { margin-left: 0; }
   .prototype { margin-inline: calc(var(--gutter) * -1); padding: 12px; }
   .prototype-screen { height: 74vh; }
   .quote blockquote { font-size: 32px; line-height: 38px; }
