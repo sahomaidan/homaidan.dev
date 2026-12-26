@@ -133,37 +133,35 @@ export const experience = [
   },
 ];
 
-// How a project runs, on the about page.
+// How a project runs: the four points on the about page.
 export const designProcess = [
   {
-    focus: "First, find the right problem",
-    steps: [
-      {
-        title: "Discover",
-        question: "What do people need?",
-        text: "I interview people and review competitors, to see what works for them today and what doesn’t.",
-      },
-      {
-        title: "Define",
-        question: "Which problem comes first?",
-        text: "I group what I heard, build personas, and write one clear problem to solve.",
-      },
-    ],
+    title: "Discover",
+    question: "What is really going on?",
+    text: "I research both sides before I design anything, so I start from facts and not from guesses.",
+    user: ["User interviews", "Surveys to check what I hear at scale", "How people solve the problem today"],
+    business: ["Business goals and limits", "Competitor review", "Market and desk research"],
   },
   {
-    focus: "Then, find the right solution",
-    steps: [
-      {
-        title: "Develop",
-        question: "How could it work?",
-        text: "I map user flows, sketch screens, and turn the best ideas into prototypes.",
-      },
-      {
-        title: "Deliver",
-        question: "Does it work for them?",
-        text: "I run usability tests, fix what gets in people’s way, and prepare the final design.",
-      },
-    ],
+    title: "Define",
+    question: "Which problem comes first?",
+    text: "I bring the research together, look for patterns, and agree on one clear problem to solve.",
+    user: ["Affinity map of the findings", "Personas", "User journey and pain points"],
+    business: ["Problem statement", "What success looks like", "Priorities and scope"],
+  },
+  {
+    title: "Develop",
+    question: "How could it work?",
+    text: "I explore many ideas early, while they are quick to change, then build on the strongest one.",
+    user: ["User flows", "Sketches and wireframes", "Interactive prototypes"],
+    business: ["Ideas checked against the goals", "What is realistic to build", "Consistent components and styles"],
+  },
+  {
+    title: "Deliver",
+    question: "Does it work for them?",
+    text: "I put the design in front of people, fix what gets in their way, and test again.",
+    user: ["Usability tests", "Fixes, ranked by impact", "A second round with users"],
+    business: ["Final responsive screens", "Clear handoff to development", "Results compared with the goals"],
   },
 ];
 
