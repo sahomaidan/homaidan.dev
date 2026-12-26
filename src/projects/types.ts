@@ -23,14 +23,13 @@ export type Project = {
   field: string;
   description: string;
   facts: { label: "Role" | "Team" | "When" | "Tools" | "Screens"; value: string }[];
-  screenshot: Image;
   prototype?: Prototype;
   /** Three lines for someone with ten seconds */
   glance: { need: string; approach: string; result: string };
 
   challenge: Part;
   research?: Part & { stats?: Point[]; quote?: { text: string; who: string } };
-  design: Part & { phone?: Image; screens?: (Image & { title: string; accent: string; text: string })[] };
+  design: Part & { screens?: (Image & { title: string; accent: string; text: string })[] };
   testing?: Part & { image?: Image };
   next?: Part;
 };

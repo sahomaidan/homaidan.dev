@@ -2,13 +2,13 @@ import Link from "next/link";
 import { projects } from "@/projects";
 import type { Image, Point, Project, Tone } from "@/projects/types";
 import Heading from "./Heading";
-import { ArrowDown, ArrowLarge, ArrowOut } from "./icons";
+import { ArrowLarge, ArrowOut } from "./icons";
 import Prototype from "./Prototype";
 import SectionNav from "./SectionNav";
 import { Words } from "./Words";
 import Zoom from "./Zoom";
 
-/** The phone and the quote sit on a colour that is not the project's own. */
+/** The quote sits on a colour that is not the project's own. */
 const partner: Record<Tone, Tone> = { blue: "red", red: "blue", cream: "blue" };
 
 /** The template for every project. What it shows comes from src/projects/. */
@@ -20,7 +20,7 @@ export default function CaseStudy({ project }: { project: Project }) {
   const parts: { id: string; title: string; part?: { accent: string; text: string[]; points?: Point[] }; below?: React.ReactNode }[] = [
     { id: "challenge", title: "Challenge", part: challenge },
     { id: "research", title: "Research", part: research, below: research?.stats && <Stats items={research.stats} /> },
-    { id: "design", title: "Design", part: design, below: <Stage project={project} tone={second} /> },
+    { id: "design", title: "Design", part: design },
     {
       id: "prototype",
       title: "Prototype",
@@ -171,17 +171,6 @@ function Browser({ image, title }: { image: Image; title: string }) {
   );
 }
 
-/** The main screen with the phone in front of it. */
-function Stage({ project, tone }: { project: Project; tone: Tone }) {
-  const { screenshot, design, kind } = project;
-  return (
-    <div className={`stage tone-${tone}`}>
-      {kind === "website" ? <Browser title={project.title} image={screenshot} /> : <Zoom image={screenshot} />}
-      {design.phone && <Phone image={design.phone} />}
-    </div>
-  );
-}
-
 function Stats({ items }: { items: Point[] }) {
   return (
     <ul className="stats">
@@ -205,19 +194,5 @@ function Quote({ tone, who, text }: { tone: Tone; who: string; text: string }) {
         <figcaption>{who}</figcaption>
       </figure>
     </section>
-  );
-}
-
-/** A tall export of the mobile screens that scrolls inside a phone. */
-function Phone({ image }: { image: Image }) {
-  return (
-    <div className="phone-stage">
-      <div className="phone" tabIndex={0} role="region" aria-label={`${image.alt}, scrollable`}>
-        <img {...image} loading="lazy" />
-      </div>
-      <p className="phone-hint">
-        <ArrowDown /> Scroll inside the phone
-      </p>
-    </div>
   );
 }

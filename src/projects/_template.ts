@@ -27,7 +27,6 @@ export const newProject: Project = {
     { label: "When", value: "" },
     { label: "Tools", value: "" },
   ],
-  screenshot: { src: asset("/projects/new-project.webp"), width: 1280, height: 960, alt: "What the screen shows" },
   // optional: copy a file in prototypes/ and list the screens, what can be pressed and what the tour explains
   // prototype: newProjectPrototype,
   glance: { need: "", approach: "", result: "" },
@@ -39,7 +38,6 @@ export const newProject: Project = {
     accent: "",
     text: [""],
     points: [["Feature", "What it does."]], // optional
-    phone: { src: asset("/projects/new-project-phone.webp"), width: 640, height: 3900, alt: "" }, // optional
     screens: [], // optional: more screens, each with a title, an accent and a text
   },
   // optional

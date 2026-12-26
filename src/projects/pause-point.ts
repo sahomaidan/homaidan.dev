@@ -29,12 +29,6 @@ export const pausePoint: Project = {
     { label: "When", value: "Nov 2026" },
     { label: "Tools", value: "Figma, FigJam" },
   ],
-  screenshot: {
-    src: asset("/projects/pause-point.webp"),
-    width: 1690,
-    height: 906,
-    alt: "Four hand-drawn Pause Point screens: start, set your limit, notification and results for the week",
-  },
   prototype: pausePointPrototype,
   glance: {
     need: "Notice the time spent on Reels, and remember why the app was opened.",
@@ -75,7 +69,6 @@ export const pausePoint: Project = {
       ["Medium", "Every 15 minutes and at the limit."],
       ["Strong", "Every 10 minutes, on opening Reels, and at the limit."],
     ],
-    phone: { src: asset("/projects/pause-phone.webp"), width: 640, height: 4173, alt: "Hand-drawn Pause Point screens" },
   },
   next: {
     accent: "test it, and measure",

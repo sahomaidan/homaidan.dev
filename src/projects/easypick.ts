@@ -29,12 +29,6 @@ export const easyPick: Project = {
     { label: "When", value: "Nov 2026, about 2 weeks" },
     { label: "Tools", value: "Figma, Canva" },
   ],
-  screenshot: {
-    src: asset("/projects/easypick.webp"),
-    width: 1280,
-    height: 1080,
-    alt: "EasyPick home page with offers that end this week and products in stock nearby",
-  },
   prototype: easyPickPrototype,
   glance: {
     need: "See the full price, with delivery, before checkout.",
@@ -75,7 +69,6 @@ export const easyPick: Project = {
         "Trending and new items, stock per branch, and a back-in-stock message. Shahad Naser, 24, is the secondary persona, a trend seeker.",
       ],
     ],
-    phone: { src: asset("/projects/easypick-phone.webp"), width: 640, height: 3900, alt: "EasyPick mobile screens" },
   },
   testing: {
     accent: "5 people, one prototype",

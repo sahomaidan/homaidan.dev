@@ -60,9 +60,8 @@ function scrollScenes() {
     );
   });
 
-  // Case studies: screens grow into place, numbers count, phones scroll.
-  all(".stage, .browser, .prototype").forEach((picture) => {
-    if (picture.parentElement!.closest(".stage")) return;
+  // Case studies: screens grow into place, numbers count.
+  all(".browser, .prototype").forEach((picture) => {
     gsap.fromTo(
       picture,
       { scale: 0.88, transformOrigin: "50% 0%" },
@@ -81,21 +80,6 @@ function scrollScenes() {
         figure.textContent = [Math.round(count.value), ...words.slice(1)].join(" ");
       },
     });
-  });
-  all(".phone").forEach((phone) => {
-    const roll = gsap.to(phone, {
-      scrollTop: () => Math.min(phone.scrollHeight - phone.clientHeight, 1500),
-      ease: "none",
-      scrollTrigger: { trigger: phone, start: "top 45%", end: "bottom 15%", scrub: 0.6, invalidateOnRefresh: true },
-    });
-    // It is the visitor's phone from the first touch.
-    const release = () => {
-      roll.scrollTrigger?.kill();
-      roll.kill();
-    };
-    ["wheel", "touchstart", "pointerdown", "keydown"].forEach((type) =>
-      phone.addEventListener(type, release, { once: true, passive: true }),
-    );
   });
   all(".next-title").forEach((title) => {
     gsap.from(title, { x: wide ? 260 : 80, ease: "none", scrollTrigger: { trigger: title, end: "top 62%", scrub: 0.6 } });

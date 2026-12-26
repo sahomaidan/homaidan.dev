@@ -29,12 +29,6 @@ export const bahrainFort: Project = {
     { label: "Tools", value: "Figma, Canva" },
     { label: "Screens", value: "Desktop and mobile" },
   ],
-  screenshot: {
-    src: asset("/projects/bahrain-fort.webp"),
-    width: 1280,
-    height: 1010,
-    alt: "Bahrain Fort home page with the fort at dusk",
-  },
   prototype: bahrainFortPrototype,
   glance: {
     need: "Know where to go in the fort, and what you are looking at.",
@@ -74,7 +68,6 @@ export const bahrainFort: Project = {
       ["Keep track", "Past and upcoming visits in My bookings."],
       ["Recover", "Error states designed for every form."],
     ],
-    phone: { src: asset("/projects/fort-phone.webp"), width: 640, height: 3899, alt: "Bahrain Fort mobile screens" },
     screens: [
       {
         title: "The map",
