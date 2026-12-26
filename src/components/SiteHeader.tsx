@@ -8,6 +8,7 @@ import AnimatedLogo from "./AnimatedLogo";
 const nav = [
   { label: "Projects", href: "/#projects", section: "/projects" },
   { label: "About", href: "/about/", section: "/about" },
+  { label: "Contact", href: "/contact/", section: "/contact" },
 ];
 
 export default function SiteHeader() {
@@ -21,17 +22,20 @@ export default function SiteHeader() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
-  const items = nav.map((n) => (
-    <Link
-      key={n.href}
-      href={n.href}
-      className="nav-link"
-      aria-current={path.startsWith(n.section) ? "page" : undefined}
-      onClick={() => setOpen(false)}
-    >
-      {n.label}
-    </Link>
-  ));
+  // On wide screens Contact is a button. In the small-screen menu every item
+  // is a plain link.
+  const items = (contactClass: string) =>
+    nav.map((n) => (
+      <Link
+        key={n.href}
+        href={n.href}
+        className={n.label === "Contact" ? contactClass : "nav-link"}
+        aria-current={path.startsWith(n.section) ? "page" : undefined}
+        onClick={() => setOpen(false)}
+      >
+        {n.label}
+      </Link>
+    ));
 
   return (
     <header className="site-header">
@@ -40,16 +44,8 @@ export default function SiteHeader() {
           <AnimatedLogo />
         </Link>
         <nav className="site-nav" aria-label="Main">
-          {items}
+          {items("button button-line button-small")}
         </nav>
-        <Link
-          href="/contact/"
-          className="button button-line button-small"
-          aria-current={path.startsWith("/contact") ? "page" : undefined}
-          onClick={() => setOpen(false)}
-        >
-          Contact
-        </Link>
         <button
           type="button"
           className="menu-button"
@@ -64,7 +60,7 @@ export default function SiteHeader() {
         </button>
       </div>
       <nav id="menu" className="wrap site-menu" aria-label="Menu" hidden={!open}>
-        {items}
+        {items("nav-link")}
       </nav>
     </header>
   );

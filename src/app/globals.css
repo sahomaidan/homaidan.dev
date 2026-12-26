@@ -117,8 +117,7 @@ button { font: inherit; cursor: pointer; }
 .site-header { position: sticky; top: 0; z-index: 5; background: var(--canvas); border-bottom: 1px solid var(--hairline); }
 .site-bar { display: flex; align-items: center; gap: 36px; height: 76px; }
 .site-logo { margin-right: auto; padding-block: 5px; }
-.site-nav { display: flex; gap: 36px; }
-.site-bar .button, .site-nav { position: relative; z-index: 1; }
+.site-nav { position: relative; z-index: 1; display: flex; align-items: center; gap: 36px; }
 .menu-button { display: none; width: 44px; height: 44px; margin-right: -10px; padding: 10px; border: 0; background: transparent; color: var(--java); }
 .site-menu { display: none; }
 @media (hover: hover) { .menu-button:hover { background: var(--cream); } }
@@ -128,11 +127,6 @@ button { font: inherit; cursor: pointer; }
   .menu-button { display: block; }
   .site-menu { display: flex; flex-direction: column; align-items: flex-start; padding-block: 4px 16px; }
   .site-menu .nav-link { font-size: 20px; line-height: 48px; }
-}
-@media (max-width: 380px) {
-  .site-bar { gap: 8px; }
-  .site-bar .button { padding-inline: 12px; }
-  .site-bar .logo-animated { height: 28px; }
 }
 
 /* ---------- Heroes ---------- */
@@ -242,8 +236,26 @@ button { font: inherit; cursor: pointer; }
 }
 
 .skills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
-.skills li { display: flex; flex-direction: column; justify-content: flex-end; min-height: 220px; padding: 32px; font-size: 20px; line-height: 30px; }
-.skills h3 { margin-bottom: 8px; font: 400 48px/54px var(--display); text-transform: uppercase; }
+.skill { display: flex; flex-direction: column; padding: 32px; font-size: 20px; line-height: 30px; }
+.skill h3 { margin-top: auto; padding-top: 32px; font: 400 56px/62px var(--display); text-transform: uppercase; }
+.skill > p { max-width: 44ch; margin-top: 6px; }
+.skill-art { width: 240px; height: 150px; align-self: flex-end; overflow: visible; }
+.skill-list { display: flex; flex-wrap: wrap; gap: 4px 0; margin-top: 22px; padding-top: 18px; border-top: 1px solid currentColor; font-size: 17px; font-weight: 500; line-height: 26px; }
+.skill-list li:not(:last-child)::after { content: "/"; margin-inline: 10px; font-weight: 400; opacity: 0.55; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .skill:not([data-state="still"]) :where(.a-pop, .a-draw, .a-slide, .skill-list li) { animation: 0.7s var(--ease) var(--d, 0s) both paused; }
+  .skill[data-state] .skill-art .a-pop { animation-name: a-pop; }
+  .skill[data-state] .skill-art .a-slide { animation-name: a-slide; }
+  .skill[data-state] .skill-art .a-draw { stroke-dasharray: 1 2; animation-name: a-draw; }
+  .skill[data-state] .skill-list li { --d: calc(0.5s + var(--i) * 0.09s); animation-name: a-rise; }
+  .skill[data-state="play"] :is(.a-pop, .a-draw, .a-slide, .skill-list li) { animation-play-state: running; }
+}
+@keyframes a-pop { from { opacity: 0; transform: scale(0.3); } }
+@keyframes a-slide { from { opacity: 0; transform: translate(var(--x, 0), var(--y, 0)); } }
+@keyframes a-draw { from { stroke-dashoffset: 1.02; } to { stroke-dashoffset: 0; } }
+@keyframes a-rise { from { opacity: 0; transform: translateY(12px); } }
+
 .profile { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 28px 48px; margin-top: 56px; }
 .profile > div { padding-top: 14px; border-top: 2px solid var(--java); }
 .profile dt { margin-bottom: 6px; color: var(--soil); }
@@ -255,6 +267,9 @@ button { font: inherit; cursor: pointer; }
 }
 @media (max-width: 820px) {
   .split, .stats, .skills, .profile, .process-panel { grid-template-columns: minmax(0, 1fr); }
+  .skill { padding: 24px 20px; font-size: 18px; line-height: 28px; }
+  .skill h3 { padding-top: 24px; font-size: 46px; line-height: 52px; }
+  .skill-art { width: 200px; height: 125px; }
   .process-stage { margin-inline: 0; }
   .process-point { width: 48px; height: 48px; }
   .process-point span { width: 32px; height: 32px; font-size: 15px; }

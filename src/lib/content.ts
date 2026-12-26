@@ -165,17 +165,50 @@ export const designProcess = [
   },
 ];
 
-export const skills = [
-  { title: "UX research", text: "Interviews, user flows and usability tests.", tone: "blue" },
-  { title: "UI design", text: "Screens, design systems and prototypes in Figma.", tone: "cream" },
-  { title: "Front-end", text: "React, Next.js and Flutter.", tone: "java" },
-  { title: "Back-end", text: "Java, Python and databases.", tone: "red" },
+export type Skill = {
+  title: string;
+  text: string;
+  items: string[];
+  tone: Tone | "java";
+  art: "research" | "design" | "frontEnd" | "backEnd";
+};
+
+// Taken from the CV. Keep the two in step.
+export const skills: Skill[] = [
+  {
+    title: "UX research",
+    text: "I find out what people need, and test whether the design gives it to them.",
+    items: ["Interviews", "Surveys", "Competitor reviews", "Personas", "User flows", "Usability testing"],
+    tone: "blue",
+    art: "research",
+  },
+  {
+    title: "UI design",
+    text: "I turn ideas into clear screens, from the first sketch to a working prototype.",
+    items: ["Wireframes", "Prototypes", "Reusable components", "Responsive layouts", "Figma", "Framer"],
+    tone: "cream",
+    art: "design",
+  },
+  {
+    title: "Front-end",
+    text: "I build responsive interfaces for the web and mobile.",
+    items: ["HTML and CSS", "JavaScript", "TypeScript", "React", "Next.js", "Tailwind CSS", "Flutter and Dart"],
+    tone: "java",
+    art: "frontEnd",
+  },
+  {
+    title: "Back-end",
+    text: "I connect the interface to accounts, data and storage.",
+    items: ["Java", "Python", "PHP", "Go", "MySQL", "Firebase", "API development"],
+    tone: "red",
+    art: "backEnd",
+  },
 ];
 
 export const profile = [
   {
     label: "Tools",
-    value: "Figma, FigJam, React, Next.js, TypeScript, Tailwind CSS, Flutter, Java, Python, GitHub",
+    value: "Figma, FigJam, Framer, Git, GitHub, Docker, Linux, VS Code, IntelliJ IDEA, Power BI",
   },
   { label: "Based in", value: "Bahrain" },
   { label: "Languages", value: "Arabic, English" },

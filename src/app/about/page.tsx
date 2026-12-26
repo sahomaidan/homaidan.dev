@@ -4,6 +4,7 @@ import ExperienceList from "@/components/ExperienceList";
 import Ghost from "@/components/Ghost";
 import Heading from "@/components/Heading";
 import SiteFooter from "@/components/SiteFooter";
+import SkillCard from "@/components/SkillCard";
 import { links, profile, skills } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -60,11 +61,8 @@ export default function About() {
           <div className="wrap section">
             <Heading title="What I do" accent="from research to code" />
             <ul className="skills">
-              {skills.map((s) => (
-                <li key={s.title} className={`tone-${s.tone}`}>
-                  <h3>{s.title}</h3>
-                  <p>{s.text}</p>
-                </li>
+              {skills.map((skill) => (
+                <SkillCard key={skill.title} skill={skill} />
               ))}
             </ul>
             <dl className="profile">
