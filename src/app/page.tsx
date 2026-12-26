@@ -29,7 +29,8 @@ export default function Home() {
                 accent={<>Software Engineer and UX&nbsp;Designer</>}
               />
               <p className="lead hero-lead">
-                I want to build complete, intelligent applications: technically strong, and centered around the people who use them.
+                Curiosity drives me to explore, understand, and create. I study how people think, discover what technology can make
+                possible, and build software that brings ideas to life.
               </p>
               <div className="actions">
                 <a className="button button-fill" href="#projects">
