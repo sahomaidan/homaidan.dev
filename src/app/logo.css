@@ -1,0 +1,161 @@
+/* Header logo: "Homaidan Development" becomes <Homaidan.dev/>.
+   Every part shares one 3.6s clock, so timings are percentages of it. */
+.logo-animated { display: block; height: 44px; width: auto; overflow: visible; }
+.logo-animated g { animation: 3.6s cubic-bezier(0.65, 0, 0.35, 1) 1; }
+.logo-animated .logo-nm { animation-name: logo-nm; }
+.logo-animated .logo-bd { animation-name: logo-bd; }
+.logo-animated .logo-sd { animation-name: logo-sd; }
+.logo-animated .logo-ev { animation-name: logo-ev; }
+.logo-animated .logo-dt { animation-name: logo-dt; }
+.logo-animated .logo-x0 { animation-name: logo-x0; }
+.logo-animated .logo-x1 { animation-name: logo-x1; }
+.logo-animated .logo-x2 { animation-name: logo-x2; }
+.logo-animated .logo-x3 { animation-name: logo-x3; }
+.logo-animated .logo-x4 { animation-name: logo-x4; }
+.logo-animated .logo-x5 { animation-name: logo-x5; }
+.logo-animated .logo-x6 { animation-name: logo-x6; }
+.logo-animated .logo-x7 { animation-name: logo-x7; }
+.logo-animated .logo-cr { animation-name: logo-cr; }
+.logo-animated .logo-op { animation-name: logo-op; }
+.logo-animated .logo-cl { animation-name: logo-cl; }
+
+/* Phones have no room for the long name, so the clip starts near "Dev". */
+@media (max-width: 820px) {
+  .logo-animated { height: 34px; }
+  .logo-animated g { animation-delay: -1.43s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo-animated g { animation: none; }
+}
+
+@keyframes logo-nm {
+  0% { transform: translateX(-65.3px) }
+  52.78% { transform: translateX(-65.3px) }
+  67.5% { transform: translateX(0.0px) }
+  100% { transform: translateX(0.0px) }
+}
+
+@keyframes logo-bd {
+  0% { opacity: 1 }
+  52.78% { opacity: 1 }
+  58.89% { opacity: 0 }
+  100% { opacity: 0 }
+}
+
+@keyframes logo-sd {
+  0% { opacity: 0 }
+  57.78% { opacity: 0 }
+  63.89% { opacity: 1 }
+  100% { opacity: 1 }
+}
+
+@keyframes logo-ev {
+  0% { transform: translateX(-40.3px) }
+  52.78% { transform: translateX(-40.3px) }
+  67.5% { transform: translateX(0.0px) }
+  100% { transform: translateX(0.0px) }
+}
+
+@keyframes logo-dt {
+  0% { transform: scale(0) }
+  61.94% { transform: scale(0) }
+  68.89% { transform: scale(1) }
+  100% { transform: scale(1) }
+}
+
+@keyframes logo-x0 {
+  0% { opacity: 1 }
+  47.08% { opacity: 1 }
+  47.11% { opacity: 0 }
+  100% { opacity: 0 }
+}
+
+@keyframes logo-x1 {
+  0% { opacity: 1 }
+  44.72% { opacity: 1 }
+  44.75% { opacity: 0 }
+  100% { opacity: 0 }
+}
+
+@keyframes logo-x2 {
+  0% { opacity: 1 }
+  42.36% { opacity: 1 }
+  42.39% { opacity: 0 }
+  100% { opacity: 0 }
+}
+
+@keyframes logo-x3 {
+  0% { opacity: 1 }
+  40% { opacity: 1 }
+  40.03% { opacity: 0 }
+  100% { opacity: 0 }
+}
+
+@keyframes logo-x4 {
+  0% { opacity: 1 }
+  37.64% { opacity: 1 }
+  37.67% { opacity: 0 }
+  100% { opacity: 0 }
+}
+
+@keyframes logo-x5 {
+  0% { opacity: 1 }
+  35.28% { opacity: 1 }
+  35.31% { opacity: 0 }
+  100% { opacity: 0 }
+}
+
+@keyframes logo-x6 {
+  0% { opacity: 1 }
+  32.92% { opacity: 1 }
+  32.94% { opacity: 0 }
+  100% { opacity: 0 }
+}
+
+@keyframes logo-x7 {
+  0% { opacity: 1 }
+  30.56% { opacity: 1 }
+  30.58% { opacity: 0 }
+  100% { opacity: 0 }
+}
+
+@keyframes logo-cr {
+  0% { opacity: 1; transform: translateX(1459.6px) }
+  9.72% { opacity: 1; transform: translateX(1459.6px) }
+  9.75% { opacity: 0; transform: translateX(1459.6px) }
+  19.44% { opacity: 0; transform: translateX(1459.6px) }
+  19.47% { opacity: 1; transform: translateX(1459.6px) }
+  30.56% { opacity: 1; transform: translateX(1459.6px) }
+  30.58% { opacity: 1; transform: translateX(1407.8px) }
+  32.92% { opacity: 1; transform: translateX(1407.8px) }
+  32.94% { opacity: 1; transform: translateX(1321.6px) }
+  35.28% { opacity: 1; transform: translateX(1321.6px) }
+  35.31% { opacity: 1; transform: translateX(1256.3px) }
+  37.64% { opacity: 1; transform: translateX(1256.3px) }
+  37.67% { opacity: 1; transform: translateX(1129.7px) }
+  40% { opacity: 1; transform: translateX(1129.7px) }
+  40.03% { opacity: 1; transform: translateX(1049.0px) }
+  42.36% { opacity: 1; transform: translateX(1049.0px) }
+  42.39% { opacity: 1; transform: translateX(971.6px) }
+  44.72% { opacity: 1; transform: translateX(971.6px) }
+  44.75% { opacity: 1; transform: translateX(930.4px) }
+  47.08% { opacity: 1; transform: translateX(930.4px) }
+  47.11% { opacity: 1; transform: translateX(866.2px) }
+  52.78% { opacity: 1; transform: translateX(866.2px) }
+  56.11% { opacity: 0; transform: translateX(866.2px) }
+  100% { opacity: 0; transform: translateX(866.2px) }
+}
+
+@keyframes logo-op {
+  0% { opacity: 0; transform: translateX(50.0px) }
+  59.72% { opacity: 0; transform: translateX(50.0px) }
+  73.61% { opacity: 1; transform: translateX(0.0px) }
+  100% { opacity: 1; transform: translateX(0.0px) }
+}
+
+@keyframes logo-cl {
+  0% { opacity: 0; transform: translateX(-50.0px) }
+  59.72% { opacity: 0; transform: translateX(-50.0px) }
+  73.61% { opacity: 1; transform: translateX(0.0px) }
+  100% { opacity: 1; transform: translateX(0.0px) }
+}
