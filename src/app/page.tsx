@@ -7,7 +7,8 @@ import Marquee from "@/components/Marquee";
 import ProjectCard from "@/components/ProjectCard";
 import SiteFooter from "@/components/SiteFooter";
 import { Letters } from "@/components/Words";
-import { links, projects } from "@/lib/content";
+import { links } from "@/lib/content";
+import { projects } from "@/projects";
 
 export default function Home() {
   return (

@@ -2,7 +2,7 @@ type Props = {
   title: React.ReactNode;
   /** The light italic line under the bold one */
   accent: React.ReactNode;
-  as?: "h1" | "h2";
+  as?: "h1" | "h2" | "h3";
   size?: "hero" | "large" | "medium" | "small";
 };
 

@@ -1,0 +1,19 @@
+<link rel=stylesheet href=base.css><style>body{width:1600px;height:1000px;background:var(--canvas)}
+header{display:flex;align-items:center;gap:44px;height:112px;padding:0 56px;background:#fff}
+.lg{font:400 54px A;color:var(--red);margin-right:10px}.lg i{font:italic 300 54px S}
+.s{flex:1;height:60px;border-radius:30px;background:#efeada;padding:11px 28px;color:#917e79}
+.b{padding:13px 30px;border-radius:32px;background:var(--red);color:var(--cream)}
+h1{font:400 98px/1 A;color:var(--red);text-transform:uppercase;padding:34px 56px 26px}
+.o{display:grid;grid-template-columns:1fr 1fr;gap:28px;padding:0 56px}.o>div{height:300px;border-radius:26px;padding:34px 38px;position:relative;overflow:hidden}
+.o h2{font:400 66px/1.05 A;margin:4px 0 22px}.o svg{position:absolute;right:16px;bottom:0;height:270px}
+.p{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;padding:30px 56px}.p>div{background:#fff;border-radius:22px;height:340px;padding:18px;text-align:center}
+.p svg{height:170px;display:block;margin:0 auto 8px}.p b{font:400 34px A;color:var(--red)}</style>
+<header><div class=lg>Easy<i>pick</i></div><span style="color:var(--rb)">Home</span><span>Deals</span><span>Categories</span><div class=s>Search products…</div><div class=b>Basket (2) BD 3.070</div></header>
+<h1>Your smarter grocery shop</h1>
+<div class=o><div style="background:var(--red);color:var(--cream)"><span>For budget shoppers</span><h2>12 offers end<br>this week</h2><span class=b style="background:var(--cream);color:var(--red)">Shop deals</span>
+<svg viewBox="0 0 200 200"><circle cx=120 cy=130 r=95 fill="#7a1420"/><path d="M50 90h110l-10 110H60z" fill="#f5efc6"/><path d="M75 92c0-50 60-50 60 0" fill=none stroke="#f5efc6" stroke-width=9 /><text x=105 y=158 font-family=A font-size=44 fill="#4d0e12" text-anchor=middle>-24%</text></svg></div>
+<div style="background:var(--blue)"><span>For trend seekers</span><h2>New &amp; trending<br>near you</h2><span class=b>See what’s new</span>
+<svg viewBox="0 0 200 200"><circle cx=120 cy=130 r=95 fill="#c6d6e8"/><rect x=85 y=60 width=62 height=140 rx=12 fill="#4d0e12"/><rect x=85 y=96 width=62 height=52 fill="#f5efc6"/><rect x=95 y=44 width=42 height=20 rx=5 fill="#231815"/></svg></div></div>
+<div class=p id=p></div><script>
+const g=['<circle cx=100 cy=115 r=62 fill="#b3202e"/><path d="M100 55q4-34 30-36" stroke="#4d6b34" stroke-width=10 fill=none />','<path d="M62 70l18-40h40l18 40v110H62z" fill="#a5bcd6"/><path d="M62 104h76v44H62z" fill="#fff"/>','<ellipse cx=100 cy=110 rx=86 ry=40 fill="#d59a4e"/><path d="M60 92l16 34M95 86l16 38M130 90l14 32" stroke="#f5e0b0" stroke-width=9 />','<path d="M20 140L170 70v80H20z" fill="#eebc3f"/><circle cx=90 cy=135 r=12 fill="#d39a22"/><circle cx=138 cy=120 r=9 fill="#d39a22"/>','<circle cx=70 cy=84 r=34 fill="#5d8240"/><circle cx=130 cy=84 r=34 fill="#5d8240"/><circle cx=100 cy=64 r=38 fill="#6f984c"/><path d="M84 100h32v70H84z" fill="#a9c07e"/>'];
+p.innerHTML=[['Fruit','0.950'],['Dairy','1.100'],['Bakery','0.450'],['Cheese','1.850'],['Veg','0.600']].map((x,i)=>`<div><svg viewBox="0 0 200 200">${g[i]}</svg>${x[0]}<br><b>BD ${x[1]}</b></div>`).join('')</script>

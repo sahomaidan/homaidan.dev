@@ -18,13 +18,22 @@ npm run build    # writes the static site to out/
 
 | To change | Open |
 | --- | --- |
-| Links, CV, project summaries, experience, skills | `src/lib/content.ts` |
-| The text of a case study | `src/projects/` |
+| Links, CV, experience, skills | `src/lib/content.ts` |
+| A project: its card and its page | its file in `src/projects/` |
 | Home, about and contact pages | `src/app/` |
 | Colours, type and spacing | the tokens at the top of `src/app/globals.css` |
-| Card illustrations | `src/components/art/` |
+| 3D covers | `public/covers/`, made with `covers/` |
+| Skill card drawings | `src/components/art/` |
 | Logo animation | `src/components/AnimatedLogo.tsx` and `src/app/logo.css` |
 | Screenshots | `public/projects/` (keep the file names) |
+
+## Add a project
+
+1. Copy `src/projects/_template.ts`, name it after the project and fill it in.
+2. Put its pictures in `public/projects/` and its cover in `public/covers/`.
+3. Add it to the top of the list in `src/projects/index.ts`. The list is newest first.
+
+Every project uses the same page: `src/components/CaseStudy.tsx`.
 
 **Contact form:** messages go through Formspree. The address is `links.form` in `src/lib/content.ts`.
 

@@ -12,7 +12,7 @@ const REVEAL = [
   ".actions",
   ".row",
   ".stats > li",
-  ".phone-stage",
+  ".glance dl > div",
   ".quote figcaption",
   ".next-tagline",
   ".footer-invite > .button",
@@ -39,8 +39,9 @@ function scrollScenes() {
   // Home: each project slides over the one before, which steps back.
   const cards = all(".card");
   cards.forEach((card, i) => {
-    const art = card.querySelector(".card-art svg");
-    gsap.fromTo(art, { scale: 1.16 }, { scale: 1, ease: "none", scrollTrigger: { trigger: card, end: "top 100px", scrub: true } });
+    const approach = { trigger: card, end: "top 100px", scrub: 0.4 };
+    gsap.fromTo(card.querySelector(".card-cover"), { scale: 0.84, yPercent: 9 }, { scale: 1, yPercent: 0, ease: "none", scrollTrigger: approach });
+    gsap.fromTo(card.querySelector(".card-word"), { xPercent: 0 }, { xPercent: -14, ease: "none", scrollTrigger: { ...approach, end: "top -40%" } });
     if (wide && cards[i + 1]) {
       gsap.to(card, {
         scale: 0.93,
@@ -60,11 +61,11 @@ function scrollScenes() {
   });
 
   // Case studies: screens grow into place, numbers count, phones scroll.
-  all(".picture").forEach((picture) => {
-    const cover = picture.closest(".case-top");
+  all(".stage, .browser, .prototype").forEach((picture) => {
+    if (picture.parentElement!.closest(".stage")) return;
     gsap.fromTo(
       picture,
-      { scale: cover ? 0.9 : 0.86, transformOrigin: "50% 0%" },
+      { scale: 0.88, transformOrigin: "50% 0%" },
       { scale: 1, ease: "none", scrollTrigger: { trigger: picture, start: "top bottom", end: "top 35%", scrub: 0.5 } },
     );
   });

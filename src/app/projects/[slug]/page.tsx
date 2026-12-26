@@ -1,18 +1,9 @@
 import type { Metadata } from "next";
-import { CaseStudy } from "@/components/CaseStudy";
+import CaseStudy from "@/components/CaseStudy";
 import SiteFooter from "@/components/SiteFooter";
-import { projects, type Slug } from "@/lib/content";
-import BahrainFort from "@/projects/BahrainFort";
-import EasyPick from "@/projects/EasyPick";
-import PausePoint from "@/projects/PausePoint";
+import { projects } from "@/projects";
 
-const stories: Record<Slug, () => React.ReactNode> = {
-  easypick: EasyPick,
-  "bahrain-fort": BahrainFort,
-  "pause-point": PausePoint,
-};
-
-type Props = { params: Promise<{ slug: Slug }> };
+type Props = { params: Promise<{ slug: string }> };
 
 // Only these pages exist; anything else is a 404.
 export const dynamicParams = false;
@@ -30,13 +21,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ProjectPage({ params }: Props) {
   const project = await find(params);
-  const Story = stories[project.slug];
   return (
     <>
       <main id="main">
-        <CaseStudy project={project}>
-          <Story />
-        </CaseStudy>
+        <CaseStudy project={project} />
       </main>
       <SiteFooter />
     </>
