@@ -211,8 +211,8 @@ button { font: inherit; cursor: pointer; }
 .row:first-child { border-top: 2px solid var(--java); }
 .lead + .rows { margin-top: 28px; }
 .row-title { font: 400 28px/34px var(--display); text-transform: uppercase; }
-.row-job { grid-template-columns: 180px minmax(0, 1fr); padding-block: 28px; }
-.rows-detailed .row-job { grid-template-columns: 260px minmax(0, 1fr); }
+.row-job { grid-template-columns: clamp(180px, 18vw, 280px) minmax(0, 1fr); padding-block: 28px; }
+.rows-detailed .row-job { grid-template-columns: clamp(220px, 24vw, 380px) minmax(0, 1fr); }
 .row-dates { line-height: 34px; color: var(--soil); }
 .row-place { margin-top: 2px; font: italic 300 24px/32px var(--accent); }
 .row-text { max-width: 68ch; margin-top: 14px; color: var(--soil); }
