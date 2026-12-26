@@ -11,7 +11,7 @@ import { site } from "@/lib/content";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: `${site.name}, software engineering and UX`, template: `%s | ${site.name}` },
+  title: { default: `${site.name}, Software Engineer and UX Designer`, template: `%s | ${site.name}` },
   description: site.description,
   openGraph: { type: "website", siteName: site.name },
   twitter: { card: "summary_large_image" },

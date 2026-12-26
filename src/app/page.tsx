@@ -2,7 +2,7 @@ import Link from "next/link";
 import ExperienceList from "@/components/ExperienceList";
 import Ghost from "@/components/Ghost";
 import Heading from "@/components/Heading";
-import Portrait from "@/components/Portrait";
+import HeroMark from "@/components/HeroMark";
 import ProjectCard from "@/components/ProjectCard";
 import SiteFooter from "@/components/SiteFooter";
 import { links, projects } from "@/lib/content";
@@ -26,7 +26,7 @@ export default function Home() {
                     Homaidan
                   </>
                 }
-                accent={<>software engineering and&nbsp;UX</>}
+                accent={<>Software Engineer and UX&nbsp;Designer</>}
               />
               <p className="lead hero-lead">
                 I want to build complete, intelligent applications: technically strong, and centered around the people who use them.
@@ -40,7 +40,7 @@ export default function Home() {
                 </a>
               </div>
             </div>
-            <Portrait tone="blue" />
+            <HeroMark />
           </div>
         </section>
 

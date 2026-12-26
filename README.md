@@ -26,8 +26,6 @@ npm run build    # writes the static site to out/
 | Logo animation | `src/components/AnimatedLogo.tsx` and `src/app/logo.css` |
 | Screenshots | `public/projects/` (keep the file names) |
 
-**Portrait:** add `public/sarah.jpg` (or `.png`, `.webp`). It appears on the home and about pages; until then the `<H/>` mark is shown.
-
 **Contact form:** it opens the visitor's email app with the message filled in. To send from the page instead, set `NEXT_PUBLIC_FORM_ENDPOINT` to a form service URL when building.
 
 ## Deploy

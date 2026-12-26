@@ -1,4 +1,4 @@
-// The <H/> mark: the favicon, and the stand-in until a portrait is added.
+// The <H/> mark: the favicon, and the artwork on the home page.
 export default function Mark() {
   return (
     <svg viewBox="-3 66 218 138" aria-hidden="true">

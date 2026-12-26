@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import ExperienceList from "@/components/ExperienceList";
 import Ghost from "@/components/Ghost";
 import Heading from "@/components/Heading";
-import Portrait from "@/components/Portrait";
 import SiteFooter from "@/components/SiteFooter";
 import { links, profile, skills } from "@/lib/content";
 
@@ -17,9 +16,9 @@ export default function About() {
       <main id="main">
         <section className="hero">
           <Ghost word="About" />
-          <div className="wrap hero-grid">
+          <div className="wrap hero-text">
+            <Heading as="h1" size="hero" title="About me" accent="I design it, then I build it" />
             <div>
-              <Heading as="h1" size="hero" title="About me" accent="I design it, then I build it" />
               <p className="lead">
                 I’m a Software Engineering graduate with a growing foundation in UX Design. I’m working toward a career as a
                 Full-Stack Developer, with a growing interest in AI Engineering, building complete, intelligent applications that are
@@ -31,7 +30,6 @@ export default function About() {
                 </a>
               </div>
             </div>
-            <Portrait tone="red" />
           </div>
         </section>
 
