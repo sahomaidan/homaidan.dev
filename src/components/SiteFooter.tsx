@@ -4,7 +4,7 @@ import Heading from "./Heading";
 import { ArrowOut } from "./icons";
 import Logo from "./Logo";
 
-/** `invite` adds the large "Let's talk" block above the links. */
+/** `invite` adds the large "Let's talk" block above the links. Its email button replaces the Email link. */
 export default function SiteFooter({ invite = false }: { invite?: boolean }) {
   return (
     <footer className="site-footer tone-red">
@@ -30,9 +30,11 @@ export default function SiteFooter({ invite = false }: { invite?: boolean }) {
             GitHub
             <ArrowOut />
           </a>
-          <a className="footer-link" href={`mailto:${links.email}`}>
-            Email
-          </a>
+          {!invite && (
+            <a className="footer-link" href={`mailto:${links.email}`}>
+              Email
+            </a>
+          )}
         </div>
         <p className="small">© 2026 {site.name}</p>
       </div>
