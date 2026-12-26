@@ -214,20 +214,17 @@ button { font: inherit; cursor: pointer; }
 .stat-figure { font: 400 80px/86px var(--display); text-transform: uppercase; color: var(--red); }
 .stat-text { margin-top: 6px; font-size: 20px; line-height: 30px; }
 
-.diamonds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.diamond svg { display: block; width: 100%; height: auto; }
-.diamond text { font: italic 300 38px var(--accent); }
-.diamond-blue .diamond-open { fill: var(--blue); }
-.diamond-blue .diamond-close { fill: var(--cream); }
-.diamond-blue text { fill: var(--java); }
-.diamond-red .diamond-open { fill: var(--red-bright); }
-.diamond-red .diamond-close { fill: var(--red); }
-.diamond-red text { fill: var(--cream); }
-.diamond-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 32px; }
-.diamond-steps li { padding-right: 28px; }
-.diamond-steps h3 { margin-bottom: 10px; font: 400 40px/46px var(--display); text-transform: uppercase; color: var(--red); }
-.diamond-steps p { font-size: 18px; line-height: 28px; }
-.diamond-steps .diamond-example { margin-top: 10px; font-size: 16px; line-height: 26px; color: var(--soil); }
+.process { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.process svg { display: block; width: 100%; height: auto; }
+.process-focus { margin: 12px 0 36px; padding-inline: 16px; text-align: center; font: italic 300 32px/40px var(--accent); }
+.process-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* The line above each step fills as the animation reaches it. */
+.process-steps li { position: relative; padding: 24px 28px 0 0; border-top: 2px solid var(--hairline); font-size: 18px; line-height: 28px; color: var(--soil); }
+.process-steps li::before { content: ""; position: absolute; top: -2px; left: 0; width: 100%; height: 2px; background: var(--red); transform: scaleX(var(--progress, 1)); transform-origin: left; }
+.process-steps h3 { font: 400 40px/46px var(--display); text-transform: uppercase; color: var(--red); }
+.process-question { margin: 6px 0 12px; font: italic 300 24px/30px var(--accent); color: var(--java); }
+.process-toggle { position: absolute; right: 0; top: -96px; padding: 0; border: 0; background: linear-gradient(currentColor, currentColor) 0 calc(100% - 9px) / 100% 1px no-repeat; color: var(--red); font-weight: 500; line-height: 44px; transition: background-size 0.3s; }
+@media (hover: hover) { .process-toggle:hover { background-size: 100% 3px; } }
 
 .skills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 .skills li { display: flex; flex-direction: column; justify-content: flex-end; min-height: 220px; padding: 32px; font-size: 20px; line-height: 30px; }
@@ -242,13 +239,13 @@ button { font: inherit; cursor: pointer; }
   .split { column-gap: 56px; }
 }
 @media (max-width: 820px) {
-  .split, .stats, .skills, .profile, .diamonds { grid-template-columns: minmax(0, 1fr); }
-  .diamonds { gap: 56px; }
-  .diamond-steps { margin-top: 24px; }
-  .diamond-steps li { padding-right: 16px; }
-  .diamond-steps h3 { font-size: 32px; line-height: 38px; }
-  .diamond-steps p { font-size: 16px; line-height: 25px; }
-  .diamond-steps .diamond-example { font-size: 15px; line-height: 23px; }
+  .split, .stats, .skills, .profile, .process { grid-template-columns: minmax(0, 1fr); }
+  .process { gap: 56px; }
+  .process-focus { margin: 4px 0 24px; font-size: 26px; line-height: 32px; }
+  .process-steps li { padding: 18px 16px 0 0; font-size: 16px; line-height: 25px; }
+  .process-steps h3 { font-size: 32px; line-height: 38px; }
+  .process-question { font-size: 20px; line-height: 25px; }
+  .process-toggle { position: static; justify-self: start; margin-top: -24px; }
   .split { gap: 32px; }
   .row, .row-job, .rows-detailed .row-job { grid-template-columns: minmax(0, 1fr); row-gap: 6px; }
   .stat-figure { font-size: 64px; line-height: 68px; }

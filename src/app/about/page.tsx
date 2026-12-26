@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import DoubleDiamond from "@/components/DoubleDiamond";
+import DesignProcess from "@/components/DesignProcess";
 import ExperienceList from "@/components/ExperienceList";
 import Ghost from "@/components/Ghost";
 import Heading from "@/components/Heading";
@@ -52,8 +52,8 @@ export default function About() {
         </section>
 
         <section className="wrap section">
-          <Heading title="How I work" accent="the Double Diamond" />
-          <DoubleDiamond />
+          <Heading title="How I work" accent="as a designer, step by step" />
+          <DesignProcess />
         </section>
 
         <section className="section-line">

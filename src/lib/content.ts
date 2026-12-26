@@ -133,38 +133,35 @@ export const experience = [
   },
 ];
 
-// The Double Diamond on the about page, with an example from a project for
-// each step.
+// How a project runs, on the about page.
 export const designProcess = [
   {
-    focus: "find the right problem",
-    tone: "blue",
+    focus: "First, find the right problem",
     steps: [
       {
         title: "Discover",
-        text: "I interview people and review competitors, to see what they need and what already exists.",
-        example: "EasyPick began with 10 user interviews and 10 competitor reviews.",
+        question: "What do people need?",
+        text: "I interview people and review competitors, to see what works for them today and what doesn’t.",
       },
       {
         title: "Define",
+        question: "Which problem comes first?",
         text: "I group what I heard, build personas, and write one clear problem to solve.",
-        example: "For Pause Point: people lose track of why they opened Instagram.",
       },
     ],
   },
   {
-    focus: "find the right solution",
-    tone: "red",
+    focus: "Then, find the right solution",
     steps: [
       {
         title: "Develop",
+        question: "How could it work?",
         text: "I map user flows, sketch screens, and turn the best ideas into prototypes.",
-        example: "Pause Point started on paper, then became a Figma prototype.",
       },
       {
         title: "Deliver",
-        text: "I run usability tests, then fix what gets in people’s way.",
-        example: "EasyPick was refined after testing with 5 users.",
+        question: "Does it work for them?",
+        text: "I run usability tests, fix what gets in people’s way, and prepare the final design.",
       },
     ],
   },
