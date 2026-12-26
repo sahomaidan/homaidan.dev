@@ -133,6 +133,43 @@ export const experience = [
   },
 ];
 
+// The Double Diamond on the about page, with an example from a project for
+// each step.
+export const designProcess = [
+  {
+    focus: "find the right problem",
+    tone: "blue",
+    steps: [
+      {
+        title: "Discover",
+        text: "I interview people and review competitors, to see what they need and what already exists.",
+        example: "EasyPick began with 10 user interviews and 10 competitor reviews.",
+      },
+      {
+        title: "Define",
+        text: "I group what I heard, build personas, and write one clear problem to solve.",
+        example: "For Pause Point: people lose track of why they opened Instagram.",
+      },
+    ],
+  },
+  {
+    focus: "find the right solution",
+    tone: "red",
+    steps: [
+      {
+        title: "Develop",
+        text: "I map user flows, sketch screens, and turn the best ideas into prototypes.",
+        example: "Pause Point started on paper, then became a Figma prototype.",
+      },
+      {
+        title: "Deliver",
+        text: "I run usability tests, then fix what gets in people’s way.",
+        example: "EasyPick was refined after testing with 5 users.",
+      },
+    ],
+  },
+];
+
 export const skills = [
   { title: "UX research", text: "Interviews, user flows and usability tests.", tone: "blue" },
   { title: "UI design", text: "Screens, design systems and prototypes in Figma.", tone: "cream" },

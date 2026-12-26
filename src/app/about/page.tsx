@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import DoubleDiamond from "@/components/DoubleDiamond";
 import ExperienceList from "@/components/ExperienceList";
 import Ghost from "@/components/Ghost";
 import Heading from "@/components/Heading";
@@ -51,23 +52,30 @@ export default function About() {
         </section>
 
         <section className="wrap section">
-          <Heading title="What I do" accent="from research to code" />
-          <ul className="skills">
-            {skills.map((s) => (
-              <li key={s.title} className={`tone-${s.tone}`}>
-                <h3>{s.title}</h3>
-                <p>{s.text}</p>
-              </li>
-            ))}
-          </ul>
-          <dl className="profile">
-            {profile.map((p) => (
-              <div key={p.label}>
-                <dt className="small">{p.label}</dt>
-                <dd className="lead">{p.value}</dd>
-              </div>
-            ))}
-          </dl>
+          <Heading title="How I work" accent="the Double Diamond" />
+          <DoubleDiamond />
+        </section>
+
+        <section className="section-line">
+          <div className="wrap section">
+            <Heading title="What I do" accent="from research to code" />
+            <ul className="skills">
+              {skills.map((s) => (
+                <li key={s.title} className={`tone-${s.tone}`}>
+                  <h3>{s.title}</h3>
+                  <p>{s.text}</p>
+                </li>
+              ))}
+            </ul>
+            <dl className="profile">
+              {profile.map((p) => (
+                <div key={p.label}>
+                  <dt className="small">{p.label}</dt>
+                  <dd className="lead">{p.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </section>
 
         <section className="section-line">
