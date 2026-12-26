@@ -14,7 +14,6 @@ const REVEAL = [
   ".stats > li",
   ".phone-stage",
   ".quote figcaption",
-  ".profile > div",
   ".next-tagline",
   ".footer-invite > .button",
 ].join(",");

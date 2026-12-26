@@ -6,7 +6,7 @@ import Heading from "@/components/Heading";
 import SiteFooter from "@/components/SiteFooter";
 import SkillCard from "@/components/SkillCard";
 import { Words } from "@/components/Words";
-import { links, profile, skills } from "@/lib/content";
+import { links, skills } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "About",
@@ -63,14 +63,6 @@ export default function About() {
                 <SkillCard key={skill.title} skill={skill} />
               ))}
             </ul>
-            <dl className="profile">
-              {profile.map((p) => (
-                <div key={p.label}>
-                  <dt className="small">{p.label}</dt>
-                  <dd className="lead">{p.value}</dd>
-                </div>
-              ))}
-            </dl>
           </div>
         </section>
 

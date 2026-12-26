@@ -204,12 +204,3 @@ export const skills: Skill[] = [
     art: "backEnd",
   },
 ];
-
-export const profile = [
-  {
-    label: "Tools",
-    value: "Figma, FigJam, Framer, Git, GitHub, Docker, Linux, VS Code, IntelliJ IDEA, Power BI",
-  },
-  { label: "Based in", value: "Bahrain" },
-  { label: "Languages", value: "Arabic, English" },
-];

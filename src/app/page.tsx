@@ -2,6 +2,7 @@ import Link from "next/link";
 import ExperienceList from "@/components/ExperienceList";
 import Ghost from "@/components/Ghost";
 import Heading from "@/components/Heading";
+import Intro from "@/components/Intro";
 import Marquee from "@/components/Marquee";
 import ProjectCard from "@/components/ProjectCard";
 import SiteFooter from "@/components/SiteFooter";
@@ -11,6 +12,7 @@ import { links, projects } from "@/lib/content";
 export default function Home() {
   return (
     <>
+      <Intro />
       <main id="main">
         <section className="hero">
           <Ghost word="Portfolio" rows={2} />

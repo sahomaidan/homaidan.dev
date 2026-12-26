@@ -28,6 +28,29 @@
   .logo-animated g { animation: none; }
 }
 
+/* ---------- The opening (see Intro.tsx) ---------- */
+.intro { display: none; }
+[data-intro] .intro { position: fixed; inset: 0; z-index: 20; display: block; overflow: hidden; }
+[data-intro="out"] .intro { pointer-events: none; }
+[data-intro="on"] { overflow: hidden; }
+.intro-page, .intro-band { position: absolute; inset: 0; }
+.intro-page { background: var(--canvas); }
+.intro-band { background: var(--red); }
+.intro-logo { position: absolute; top: 50%; left: 50%; width: min(60vw, 660px); margin: calc(min(60vw, 660px) * -0.0975) 0 0 calc(min(60vw, 660px) / -2); transform-origin: 0 0; pointer-events: none; }
+/* The long name is wider than the logo, so the whole drawing re-centres. */
+.intro .logo-animated { width: 100%; height: auto; animation: logo-centre 3s cubic-bezier(0.65, 0, 0.35, 1) both; }
+.intro .logo-animated g { animation-duration: 3s; animation-delay: 0s; }
+/* The page waits behind it, and the header logo is already finished. */
+[data-intro="on"] main * { animation-play-state: paused !important; }
+[data-intro] .site-header .logo-animated g { animation-delay: -3.6s; }
+/* If the scripts never arrive, the page still opens. */
+[data-intro="on"] .intro { animation: intro-give-up 0s 9s forwards; }
+@keyframes intro-give-up { to { visibility: hidden; } }
+@keyframes logo-centre {
+  0%, 52.78% { transform: translateX(-21.8%); }
+  67.5%, 100% { transform: none; }
+}
+
 @keyframes logo-nm {
   0% { transform: translateX(-65.3px) }
   52.78% { transform: translateX(-65.3px) }

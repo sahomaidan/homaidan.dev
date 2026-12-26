@@ -9,6 +9,7 @@ import "./logo.css";
 import Motion from "@/components/Motion";
 import SiteHeader from "@/components/SiteHeader";
 import { site } from "@/lib/content";
+import { introScript } from "@/lib/intro";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -20,8 +21,9 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body id="top">
+        <script dangerouslySetInnerHTML={{ __html: introScript }} />
         <a className="skip-link" href="#main">
           Skip to content
         </a>

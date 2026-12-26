@@ -274,10 +274,6 @@ button { font: inherit; cursor: pointer; }
 @keyframes a-draw { from { stroke-dashoffset: 1.02; } to { stroke-dashoffset: 0; } }
 @keyframes a-rise { from { opacity: 0; transform: translateY(12px); } }
 
-.profile { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 28px 48px; margin-top: 40px; }
-.profile > div { padding-top: 14px; border-top: 2px solid var(--java); }
-.profile dt { margin-bottom: 6px; color: var(--soil); }
-.profile dd { color: inherit; }
 
 @media (max-width: 1100px) {
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -287,7 +283,7 @@ button { font: inherit; cursor: pointer; }
   .skill-art { order: -1; justify-self: end; }
 }
 @media (max-width: 820px) {
-  .split, .stats, .skills, .profile, .process-panel { grid-template-columns: minmax(0, 1fr); }
+  .split, .stats, .skills, .process-panel { grid-template-columns: minmax(0, 1fr); }
   .skill { padding: 24px 20px; font-size: 18px; line-height: 28px; }
   .skill h3 { padding-top: 8px; font-size: 46px; line-height: 52px; }
   .skill-art { width: 200px; height: 125px; }
