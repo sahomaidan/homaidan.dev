@@ -6,6 +6,7 @@ import "@fontsource/ibm-plex-sans/latin-600.css";
 import "@fontsource/source-serif-4/latin-300-italic.css";
 import "./globals.css";
 import "./logo.css";
+import Motion from "@/components/Motion";
 import SiteHeader from "@/components/SiteHeader";
 import { site } from "@/lib/content";
 
@@ -25,6 +26,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         <SiteHeader />
+        <Motion />
         {children}
       </body>
     </html>

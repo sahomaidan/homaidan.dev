@@ -22,6 +22,7 @@ export default function SiteFooter({ invite = false }: { invite?: boolean }) {
           <a className="footer-logo" href="#top" aria-label="Homaidan.dev, back to top">
             <Logo />
           </a>
+          <p className="small footer-note">© 2026 {site.name}</p>
           <a className="footer-link" href={links.linkedin} target="_blank" rel="noopener">
             LinkedIn
             <ArrowOut />
@@ -36,7 +37,6 @@ export default function SiteFooter({ invite = false }: { invite?: boolean }) {
             </a>
           )}
         </div>
-        <p className="small">© 2026 {site.name}</p>
       </div>
     </footer>
   );

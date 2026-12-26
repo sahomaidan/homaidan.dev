@@ -18,7 +18,7 @@ export default function About() {
       <main id="main">
         <section className="hero">
           <Ghost word="About" />
-          <div className="wrap hero-text">
+          <div className="wrap hero-text hero-split">
             <Heading as="h1" size="hero" title="About me" accent="I design it, then I build it" />
             <div>
               <p className="lead">
