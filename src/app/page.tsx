@@ -2,7 +2,6 @@ import Link from "next/link";
 import ExperienceList from "@/components/ExperienceList";
 import Ghost from "@/components/Ghost";
 import Heading from "@/components/Heading";
-import HeroMark from "@/components/HeroMark";
 import ProjectCard from "@/components/ProjectCard";
 import SiteFooter from "@/components/SiteFooter";
 import { links, projects } from "@/lib/content";
@@ -14,20 +13,19 @@ export default function Home() {
       <main id="main">
         <section className="hero">
           <Ghost word="Portfolio" rows={2} />
-          <div className="wrap hero-grid">
+          <div className="wrap hero-text hero-name">
+            <Heading
+              as="h1"
+              size="hero"
+              title={
+                <>
+                  Sarah <br />
+                  Homaidan
+                </>
+              }
+              accent={<>Software Engineer and UX&nbsp;Designer</>}
+            />
             <div>
-              <Heading
-                as="h1"
-                size="hero"
-                title={
-                  <>
-                    Sarah
-                    <br />
-                    Homaidan
-                  </>
-                }
-                accent={<>Software Engineer and UX&nbsp;Designer</>}
-              />
               <p className="lead hero-lead">
                 Curiosity drives me to explore, understand, and create. I study how people think, discover what technology can make
                 possible, and build software that brings ideas to life.
@@ -41,7 +39,6 @@ export default function Home() {
                 </a>
               </div>
             </div>
-            <HeroMark />
           </div>
         </section>
 

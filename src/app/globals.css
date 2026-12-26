@@ -138,27 +138,22 @@ button { font: inherit; cursor: pointer; }
 /* ---------- Heroes ---------- */
 .hero { position: relative; overflow: hidden; }
 .hero > .wrap { position: relative; }
-.hero-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 48px; align-items: center; padding-block: 56px 72px; }
 .hero-lead { max-width: 46ch; }
 .contact-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 56px 80px; align-items: start; padding-block: 72px var(--section); }
 .contact-lead { max-width: 40ch; margin-bottom: 20px; }
 
 /* Offset colour blocks behind the frame */
-.hero-mark { position: relative; height: 620px; }
-.hero-mark::before, .hero-mark::after { content: ""; position: absolute; }
-.hero-mark::before { top: 0; right: 0; width: 74%; height: 100%; background: var(--red); }
-.hero-mark::after { bottom: 0; left: 0; width: 34%; height: 24%; background: var(--java); }
-.hero-mark-frame { position: absolute; z-index: 1; top: 9%; left: 9%; width: 78%; height: 80%; display: grid; place-items: center; background: var(--blue); }
-.hero-mark-frame svg { width: 62%; height: auto; }
-.hero-mark svg [fill="var(--cream)"] { fill: var(--red); }
-.hero-mark svg [stroke] { stroke: var(--canvas); }
 .hero-text { padding-block: 72px 88px; }
 .hero-text > div:last-child { max-width: 720px; }
+/* The name runs across the page, and stacks on two lines on small screens. */
+@media (min-width: 821px) {
+  .hero-name .heading-title { font-size: min(200px, calc((100vw - 160px) / 6.45)); white-space: nowrap; }
+  .hero-name .heading-title br { display: none; }
+}
 
 @media (max-width: 820px) {
-  .hero-grid, .contact-grid { grid-template-columns: minmax(0, 1fr); }
+  .contact-grid { grid-template-columns: minmax(0, 1fr); }
   .contact-grid { gap: 40px; }
-  .hero-mark { height: 400px; }
   .hero-text { padding-block: 48px 64px; }
 }
 
