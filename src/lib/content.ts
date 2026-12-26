@@ -15,6 +15,8 @@ export const site = {
 
 export const links = {
   email: "sa.homaidan@gmail.com",
+  /** Messages from the contact form go here, and on to the email address. */
+  form: "https://formspree.io/f/meakvlee",
   linkedin: "https://www.linkedin.com/in/sarahomaidan",
   github: "https://github.com/sahomaidan",
   cv: "https://docs.google.com/document/d/1VdhN_3GXrgvLrVTjpq9JJXT3CrFNcQgMjm6VeolstJ4/export?format=pdf",

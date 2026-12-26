@@ -5,14 +5,9 @@ import { links } from "@/lib/content";
 import Heading from "./Heading";
 import { ArrowRight } from "./icons";
 
-// Set NEXT_PUBLIC_FORM_ENDPOINT (a Formspree URL, for example) to have messages
-// sent from the page. Without it, the visitor's own email app opens with the
-// message filled in, and the page says that it still has to be sent.
-const endpoint = process.env.NEXT_PUBLIC_FORM_ENDPOINT;
-
 const topics = ["A job", "A project", "Something else"];
 
-type Status = "idle" | "sending" | "sent" | "drafted" | "failed";
+type Status = "idle" | "sending" | "sent" | "failed";
 
 export default function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
@@ -21,17 +16,12 @@ export default function ContactForm() {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
 
-    if (!endpoint) {
-      const subject = encodeURIComponent(`${data.get("topic")}: message from ${data.get("name")}`);
-      const body = encodeURIComponent(`${data.get("message")}\n\n${data.get("name")}\n${data.get("email")}`);
-      window.location.href = `mailto:${links.email}?subject=${subject}&body=${body}`;
-      setStatus("drafted");
-      return;
-    }
+    // The subject line of the email that arrives.
+    data.set("_subject", `${data.get("topic")}: message from ${data.get("name")}`);
 
     setStatus("sending");
     try {
-      const res = await fetch(endpoint, { method: "POST", headers: { Accept: "application/json" }, body: data });
+      const res = await fetch(links.form, { method: "POST", headers: { Accept: "application/json" }, body: data });
       setStatus(res.ok ? "sent" : "failed");
     } catch {
       setStatus("failed");
@@ -70,15 +60,12 @@ export default function ContactForm() {
         <label htmlFor="message">Your message</label>
         <textarea id="message" name="message" rows={2} required />
       </div>
+      {/* Hidden from people. Only bots fill it in, and Formspree drops those. */}
+      <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" aria-hidden="true" hidden />
       <button type="submit" className="button button-fill form-send" disabled={status === "sending"}>
         {status === "sending" ? "Sending…" : "Send message"}
         <ArrowRight />
       </button>
-      {status === "drafted" && (
-        <p role="status">
-          Your message is ready in your email app. Press send there to finish. If nothing opened, write to me at {links.email}.
-        </p>
-      )}
       {status === "failed" && <p role="alert">Your message was not sent. Try again, or write to me at {links.email}.</p>}
     </form>
   );

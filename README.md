@@ -26,7 +26,7 @@ npm run build    # writes the static site to out/
 | Logo animation | `src/components/AnimatedLogo.tsx` and `src/app/logo.css` |
 | Screenshots | `public/projects/` (keep the file names) |
 
-**Contact form:** it opens the visitor's email app with the message filled in. To send from the page instead, set `NEXT_PUBLIC_FORM_ENDPOINT` to a form service URL when building.
+**Contact form:** messages go through Formspree. The address is `links.form` in `src/lib/content.ts`.
 
 ## Deploy
 
