@@ -3,6 +3,7 @@ import { projects } from "@/projects";
 import type { Image, Point, Project, Tone } from "@/projects/types";
 import Heading from "./Heading";
 import { ArrowLarge, ArrowOut } from "./icons";
+import Process from "./Process";
 import Prototype from "./Prototype";
 import SectionNav from "./SectionNav";
 import { Words } from "./Words";
@@ -13,7 +14,7 @@ const partner: Record<Tone, Tone> = { blue: "red", red: "blue", cream: "blue" };
 
 /** The template for every project. What it shows comes from src/projects/. */
 export default function CaseStudy({ project }: { project: Project }) {
-  const { challenge, research, design, testing, next, glance } = project;
+  const { challenge, research, design, testing, next, glance, process } = project;
   const following = projects[(projects.indexOf(project) + 1) % projects.length];
   const second = partner[project.tone];
 
@@ -67,24 +68,28 @@ export default function CaseStudy({ project }: { project: Project }) {
         </div>
       </div>
 
-      <section className="wrap glance" aria-label="At a glance">
-        <dl>
-          {(
-            [
-              ["The need", glance.need],
-              ["The approach", glance.approach],
-              ["The result", glance.result],
-            ] as Point[]
-          ).map(([label, text]) => (
-            <div key={label}>
-              <dt>{label}</dt>
-              <dd>{text}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
+      {glance && (
+        <section className="wrap glance" aria-label="At a glance">
+          <dl>
+            {(
+              [
+                ["The need", glance.need],
+                ["The approach", glance.approach],
+                ["The result", glance.result],
+              ] as Point[]
+            ).map(([label, text]) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd>{text}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
 
-      <SectionNav sections={parts.map(({ id, title }) => ({ id, title }))} />
+      <SectionNav sections={[...(process ?? []).map(({ title }) => ({ id: title.toLowerCase(), title })), ...parts.map(({ id, title }) => ({ id, title }))]} />
+
+      {process?.map((stage) => <Process key={stage.title} stage={stage} />)}
 
       {parts.map(({ id, title, part, below }, i) => (
         <div key={id}>
@@ -102,7 +107,7 @@ export default function CaseStudy({ project }: { project: Project }) {
                 </div>
               </div>
               {below}
-              {id === "design" && design.screens && (
+              {id === "design" && design?.screens && (
                 <ul className="screens">
                   {design.screens.map(({ title: name, accent, text, ...image }) => (
                     <li key={name} className="screen">

@@ -15,6 +15,8 @@ const REVEAL = [
   ".glance dl > div",
   ".quote figcaption",
   ".next-tagline",
+  ".step-name",
+  ".step-body > *",
   ".section-top > .button",
   ".tiles > li",
   ".footer-invite .button",

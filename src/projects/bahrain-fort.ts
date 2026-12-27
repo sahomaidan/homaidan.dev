@@ -8,7 +8,6 @@ export const bahrainFort: Project = {
   tagline: "one place to plan a visit",
   tone: "red",
   kind: "website",
-  origin: "Third project at General Assembly",
   card: {
     cover: {
       src: asset("/covers/bahrain-fort.webp"),
@@ -18,46 +17,100 @@ export const bahrainFort: Project = {
     },
   },
 
-  field: "Cultural tourism",
-  description:
-    "A website that tells the story of Bahrain Fort, shows visitors where to go and what they are looking at, and lets them book. It opens from a code at the fort, with no app to download. Based on interviews with 8 visitors at the site.",
+  description: "A website that helps visitors find their way around the fort and understand what they are seeing.",
   facts: [
+    { label: "Project type", value: "Third course project, General Assembly" },
+    { label: "My role", value: "UX Researcher and Designer" },
     { label: "Team", value: "Team of five" },
-    { label: "When", value: "Dec 2026, about 2 weeks" },
+    { label: "Timeline", value: "December 2026" },
     { label: "Tools", value: "Figma, Canva" },
-    { label: "Screens", value: "Desktop and mobile" },
   ],
   prototype: bahrainFortPrototype,
-  glance: {
-    need: "Know where to go in the fort, and what you are looking at.",
-    approach: "8 interviews at the fort, an expert consultation and a review of similar websites.",
-    result: "A responsive website with a map, the fort’s story and bookings, improved after testing with 5 people.",
-  },
 
-  challenge: {
-    accent: "4,000 years of history, and nothing to explain it",
-    text: [
-      "Visitors come to explore the fort and learn its history, but directions and information are not easy to find. They do not know which way to walk or what they are seeing, and they leave without the story.",
-      "The website had to work on the spot, without an app to download, and give people a reason to visit.",
-    ],
-  },
-  research: {
-    accent: "8 interviews at the fort",
-    text: [
-      "Visitors were interviewed at the fort in December 2026: tourists, residents and people who only came to walk. The team also consulted an archaeology engineer and compared the current app, Visit Bahrain and the national museum.",
-      "Many visitors walk around the fort without going into the museum, which is where the information is.",
-    ],
-    stats: [
-      ["5 of 8", "say there is not enough clear information outside the museum"],
-      ["6 of 8", "come for the walk, the view or time with friends"],
-      ["4 of 8", "find codes to scan around the site useful"],
-      ["3 of 8", "want a guide or a map"],
-    ],
-    quote: {
-      text: "There wasn’t as much for me to understand what I was looking at.",
-      who: "A teacher who lives in Bahrain, on her first visit to the fort.",
+  process: [
+    {
+      title: "Discover",
+      accent: "why do visitors leave without the story?",
+      tone: "blue",
+      role: "UX Researcher",
+      text: "Bahrain Fort holds 4,000 years of history, but visitors struggle to find their way and to understand what they are looking at. Before designing anything, we went to find out why.",
+      steps: [
+        {
+          title: "Plan the research",
+          when: "3 December",
+          goal: "Agree on what we need to know before we talk to anyone.",
+          did: "Wrote a research plan and an interview guide. We chose to speak with tourists and locals, above all those who plan ahead and like history.",
+          learned: "Two questions were enough to guide everything that came after.",
+          visual: {
+            kind: "questions",
+            items: ["How do visitors find information about the fort?", "Do they know which way to go, and where to start and finish?"],
+          },
+        },
+        {
+          title: "Interview visitors",
+          when: "5 December",
+          goal: "Hear about the visit from people while they are in it.",
+          did: "Went to the fort and interviewed 8 people: tourists, residents and people who only came to walk.",
+          learned: "The fort does not explain itself. The information is inside the museum, and many people walk past it.",
+          visual: {
+            kind: "quotes",
+            items: [
+              ["There wasn’t as much for me to understand what I was looking at.", "Teacher living in Bahrain, first visit"],
+              ["We didn’t know whether to go left or right.", "Tourist visiting a friend"],
+              ["My information isn’t structured.", "Resident"],
+            ],
+          },
+        },
+        {
+          title: "Compare competitors",
+          when: "7 December",
+          goal: "See what visitors can already use, and what is missing.",
+          did: "Checked the same list of features on Visit Bahrain, the current fort app and the National Museum page.",
+          learned: "No one place has it all. Only the app has a map of the fort, and none of them has ticket information.",
+          visual: {
+            kind: "matrix",
+            label: "Features found on each competitor",
+            columns: ["Visit Bahrain", "Fort app", "National Museum"],
+            rows: [
+              ["Story and history", true, true, false],
+              ["Opening hours", true, false, true],
+              ["Directions", true, false, false],
+              ["Photos", true, false, false],
+              ["Audio guide", false, true, false],
+              ["Map of the fort", false, true, false],
+              ["Ticket information", false, false, false],
+            ],
+          },
+        },
+        {
+          title: "Test the current app",
+          goal: "Find what goes wrong today, so we do not repeat it.",
+          did: "Gave 5 classmates the same 5 tasks on the fort’s app, such as finding a place on the map and listening to it. They thought out loud and we took notes.",
+          learned: "Our website needed a menu that explains itself, a simpler map, and audio that stops when you move on.",
+          visual: {
+            kind: "scores",
+            figures: [
+              ["15 of 25", "tasks completed"],
+              ["2 of 5", "average rating"],
+            ],
+            outOf: 5,
+            people: [
+              [4, "had the app slow down or freeze"],
+              [3, "did not understand the menu"],
+              [2, "heard the old audio at the next stop"],
+            ],
+          },
+        },
+        {
+          title: "Ask an expert",
+          when: "13 December",
+          goal: "Get the history right.",
+          did: "Met an archaeology engineer at the fort and read the book about the site.",
+          learned: "The facts behind the fort’s places and its seven layers, which the website now tells in a few lines each.",
+        },
+      ],
     },
-  },
+  ],
   design: {
     accent: "the same visit on every screen",
     text: ["Visitors can plan on a computer at home and use the same site on a phone while they walk."],

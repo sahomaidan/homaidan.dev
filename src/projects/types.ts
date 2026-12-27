@@ -21,16 +21,19 @@ export type Project = {
   card: { cover: Image };
 
   /** Top of the case study */
-  field: string;
+  field?: string;
   description: string;
-  facts: { label: "Role" | "Team" | "When" | "Tools" | "Screens"; value: string }[];
+  facts: { label: "Project type" | "My role" | "Team" | "Timeline" | "Tools" | "Role" | "When" | "Screens"; value: string }[];
   prototype?: Prototype;
   /** Three lines for someone with ten seconds */
-  glance: { need: string; approach: string; result: string };
+  glance?: { need: string; approach: string; result: string };
 
-  challenge: Part;
+  /** The whole story, stage by stage. It takes the place of the parts below. */
+  process?: Stage[];
+
+  challenge?: Part;
   research?: Part & { stats?: Point[]; quote?: { text: string; who: string } };
-  design: Part & { screens?: (Image & { title: string; accent: string; text: string })[] };
+  design?: Part & { screens?: (Image & { title: string; accent: string; text: string })[] };
   testing?: Part & { image?: Image };
   next?: Part;
 };
@@ -71,6 +74,32 @@ export type Hotspot = {
   /** Only while the changing part is in this state */
   when?: number;
 };
+
+/** Discover, Define, Develop or Deliver */
+export type Stage = {
+  title: string;
+  accent: string;
+  tone: Tone;
+  role: string;
+  text: string;
+  steps: Step[];
+};
+
+export type Step = {
+  title: string;
+  when?: string;
+  goal: string;
+  did: string;
+  learned: string;
+  visual?: StepVisual;
+};
+
+export type StepVisual =
+  | { kind: "questions"; items: string[] }
+  | { kind: "quotes"; items: [text: string, who: string][] }
+  /** What each one has. `false` means we did not find it. */
+  | { kind: "matrix"; label: string; columns: string[]; rows: [name: string, ...has: boolean[]][] }
+  | { kind: "scores"; figures: Point[]; outOf: number; people: [count: number, text: string][] };
 
 type Part = {
   /** The light line under the section title */
