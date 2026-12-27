@@ -10,8 +10,6 @@ export const pausePoint: Project = {
   kind: "app",
   origin: "First project at General Assembly",
   card: {
-    meta: "UX research and design, solo project, 2026",
-    summary: "For Instagram Reels, based on interviews with 7 people who use it.",
     cover: {
       src: asset("/covers/pause-point.webp"),
       width: 1760,

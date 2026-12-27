@@ -15,10 +15,8 @@ export default function ProjectCard({ project, index }: { project: Project; inde
         <img {...project.card.cover} className="card-cover" />
       </div>
       <div className="card-body">
-        {project.card.meta && <p className="small card-meta">{project.card.meta}</p>}
         <h3 className="card-title">{project.title}</h3>
-        <p className="card-tagline">{project.card.summary ? project.tagline : project.kind}</p>
-        {project.card.summary && <p className="card-summary">{project.card.summary}</p>}
+        <p className="card-tagline">{project.kind}</p>
         {/* The link stretches over the whole card (see .card-link::after). */}
         <Link href={`/projects/${project.slug}/`} className="card-link" aria-label={`Read the ${project.title} case study`}>
           Read case study <ArrowRight />

@@ -182,10 +182,8 @@ button { font: inherit; cursor: pointer; }
   .card { position: sticky; top: calc(92px + var(--i) * 12px); }
 }
 .card-body { display: flex; justify-content: flex-end; flex-direction: column; flex-grow: 1; align-items: flex-start; padding: 36px 40px 32px; }
-.card-meta { margin-bottom: auto; padding-bottom: 32px; }
 .card-title { font: 400 clamp(56px, 5.4vw, 84px)/1.08 var(--display); text-transform: uppercase; }
 .card-tagline { margin: 6px 0 14px; font: italic 300 28px/36px var(--accent); }
-.card-summary { margin-bottom: 18px; }
 .card-link { display: inline-flex; align-items: center; gap: 12px; margin-top: 0; }
 .card.tone-cream .card-link { color: var(--red); }
 .card-link::after { content: ""; position: absolute; inset: 0; }
@@ -200,7 +198,6 @@ button { font: inherit; cursor: pointer; }
   .card-art { height: auto; aspect-ratio: 4 / 2.7; }
   .card-word { font-size: 25vw; }
   .card-body { padding: 28px 24px; }
-  .card-meta { margin-bottom: 22px; padding-bottom: 0; }
 }
 
 /* ---------- Columns, rows and figures ---------- */

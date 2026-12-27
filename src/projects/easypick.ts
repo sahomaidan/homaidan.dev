@@ -10,8 +10,6 @@ export const easyPick: Project = {
   kind: "website",
   origin: "Second project at General Assembly",
   card: {
-    meta: "UX research and design, team of three, 2026",
-    summary: "Based on 10 user interviews and 10 competitor reviews, then refined after testing with 5 users.",
     cover: {
       src: asset("/covers/easypick.webp"),
       width: 1760,

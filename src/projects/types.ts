@@ -17,8 +17,8 @@ export type Project = {
   /** Where it was made, such as "Third project at General Assembly" */
   origin?: string;
   /** Card on the home page. `cover` has a see-through background. */
-  /** On the home page a card shows the title and the kind. `meta` and `summary` are the older, longer card. */
-  card: { meta?: string; summary?: string; cover: Image };
+  /** On the home page a card shows the cover, the title and the kind. */
+  card: { cover: Image };
 
   /** Top of the case study */
   field: string;
