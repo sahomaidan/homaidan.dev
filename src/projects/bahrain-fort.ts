@@ -106,7 +106,7 @@ export const bahrainFort: Project = {
           when: "13 December",
           goal: "Get the history right.",
           did: "Met an archaeology engineer at the fort and read the book about the site.",
-          learned: "The facts behind the fort’s places and its seven layers, which the website now tells in a few lines each.",
+          learned: "The names and details of the fort’s fourteen places, which our map now tells in a few lines each.",
         },
       ],
     },
