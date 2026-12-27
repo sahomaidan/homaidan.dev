@@ -1,10 +1,10 @@
 import Link from "next/link";
+import { projectName } from "@/projects";
 import type { Project } from "@/projects/types";
 import { ArrowRight } from "./icons";
 
 /** The same card for every project: device on the left, words on the right. */
 export default function ProjectCard({ project, index }: { project: Project; index: number }) {
-  const name = `${project.title} ${project.kind === "app" ? "application" : "website"}`;
   return (
     <article className={`card tone-${project.tone}`} style={{ "--i": index } as React.CSSProperties}>
       <div className="card-art">
@@ -17,7 +17,7 @@ export default function ProjectCard({ project, index }: { project: Project; inde
       </div>
       <div className="card-body">
         <h3 className="card-title">
-          {name.split(" ").map((word) => (
+          {projectName(project).split(" ").map((word) => (
             <span key={word}>{word} </span>
           ))}
         </h3>

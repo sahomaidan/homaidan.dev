@@ -37,7 +37,7 @@ export default function CaseStudy({ project }: { project: Project }) {
         <div className="wrap case-top-inner">
           <div>
             <p className="case-crumb">
-              <Link className="text-link" href="/#projects">
+              <Link className="text-link" href="/projects/">
                 All projects
               </Link>
             </p>

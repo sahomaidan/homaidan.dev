@@ -1,14 +1,14 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import AnimatedLogo from "./AnimatedLogo";
+import PageLink from "./PageLink";
 
 const nav = [
-  { label: "Projects", href: "/#projects", section: "/projects" },
-  { label: "About", href: "/about/", section: "/about" },
-  { label: "Contact", href: "/contact/", section: "/contact" },
+  { label: "Projects", href: "/projects/" },
+  { label: "About", href: "/about/" },
+  { label: "Contact", href: "/contact/" },
 ];
 
 export default function SiteHeader() {
@@ -23,23 +23,23 @@ export default function SiteHeader() {
   }, [open]);
 
   const items = nav.map((n) => (
-    <Link
+    <PageLink
       key={n.href}
       href={n.href}
       className="nav-link"
-      aria-current={path.startsWith(n.section) ? "page" : undefined}
+      aria-current={path.startsWith(n.href) ? "page" : undefined}
       onClick={() => setOpen(false)}
     >
       {n.label}
-    </Link>
+    </PageLink>
   ));
 
   return (
     <header className="site-header">
       <div className="wrap site-bar">
-        <Link href="/" className="site-logo" aria-label="Homaidan.dev, home" onClick={() => setOpen(false)}>
+        <PageLink href="/" className="site-logo" aria-label="Homaidan.dev, home" onClick={() => setOpen(false)}>
           <AnimatedLogo />
-        </Link>
+        </PageLink>
         <nav className="site-nav" aria-label="Main">
           {items}
         </nav>

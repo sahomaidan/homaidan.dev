@@ -15,7 +15,9 @@ const REVEAL = [
   ".glance dl > div",
   ".quote figcaption",
   ".next-tagline",
-  ".footer-invite > .button",
+  ".section-top > .button",
+  ".tiles > li",
+  ".footer-invite .button",
 ].join(",");
 
 /** Movement tied to the scroll position. Runs forwards and backwards with it. */

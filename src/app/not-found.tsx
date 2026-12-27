@@ -11,7 +11,7 @@ export default function NotFound() {
         <div className="wrap section">
           <Heading as="h1" size="hero" title="Not here" accent="this page does not exist" />
           <div className="actions">
-            <Link className="button button-fill" href="/#projects">
+            <Link className="button button-fill" href="/projects/">
               View projects
             </Link>
           </div>

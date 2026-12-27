@@ -2,13 +2,14 @@ import Link from "next/link";
 import ExperienceList from "@/components/ExperienceList";
 import Ghost from "@/components/Ghost";
 import Heading from "@/components/Heading";
+import { ArrowRight } from "@/components/icons";
 import Intro from "@/components/Intro";
 import Marquee from "@/components/Marquee";
 import ProjectCard from "@/components/ProjectCard";
 import SiteFooter from "@/components/SiteFooter";
 import { Letters } from "@/components/Words";
 import { links } from "@/lib/content";
-import { projects } from "@/projects";
+import { HOME_PROJECTS, projects } from "@/projects";
 
 export default function Home() {
   return (
@@ -49,9 +50,14 @@ export default function Home() {
         <Marquee />
 
         <section id="projects" className="wrap section">
-          <Heading title="Selected" accent="Case Studies" />
+          <div className="section-top">
+            <Heading title="Selected" accent="Case Studies" />
+            <Link className="button button-line button-arrow" href="/projects/">
+              View all projects <ArrowRight />
+            </Link>
+          </div>
           <div className="cards">
-            {projects.map((project, i) => (
+            {projects.slice(0, HOME_PROJECTS).map((project, i) => (
               <ProjectCard key={project.slug} project={project} index={i} />
             ))}
           </div>

@@ -202,6 +202,22 @@ button { font: inherit; cursor: pointer; }
   .card-title span { display: inline; }
 }
 
+/* The section title with a button at the other end */
+.section-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 0 32px; }
+.section-top > .button { margin-bottom: 40px; }
+.button-arrow { display: inline-flex; align-items: center; gap: 14px; }
+
+/* ---------- All projects ---------- */
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 24px; margin: 0; padding: 0; list-style: none; }
+.tile { display: flex; flex-direction: column; height: 100%; overflow: hidden; text-decoration: none; }
+.tile-cover { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; padding: 12px; transition: transform 0.6s var(--ease); }
+.tile-title { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 28px 28px; font: 400 clamp(34px, 2.5vw, 44px)/1.12 var(--display); text-transform: uppercase; }
+.tile-title svg { flex: none; }
+@media (hover: hover) {
+  .tile:hover .tile-cover { transform: translateY(-6px) scale(1.04); }
+  .tile:hover .arrow, .button-arrow:hover .arrow { transform: translateX(6px); }
+}
+
 /* ---------- Columns, rows and figures ---------- */
 .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 32px 72px; align-items: start; }
 .align-end { align-self: end; }
@@ -472,25 +488,29 @@ button { font: inherit; cursor: pointer; }
 
 /* ---------- Footer ---------- */
 .site-footer { position: relative; overflow: hidden; border-top: 1px solid var(--red-bright); }
-.footer-plain { padding-block: 44px 16px; }
-.footer-invite { position: relative; padding-block: 56px 16px; }
-.footer-invite > .button { margin-bottom: 64px; }
-.footer-main { display: flex; align-items: flex-start; gap: 32px clamp(48px, 7vw, 112px); }
-.footer-logo { margin-right: auto; }
+.footer-invite { position: relative; overflow: hidden; padding-block: 64px; border-bottom: 1px solid rgb(245 239 198 / 0.3); }
+.footer-invite .wrap { position: relative; }
+/* Logo above, © under it, and the links on the right with the same height */
+.footer-main { display: grid; grid-template-columns: 1fr auto auto; grid-template-rows: auto 1fr; column-gap: clamp(56px, 6vw, 104px); padding-block: 48px; }
+.footer-logo { justify-self: start; }
+.footer-group { grid-row: 1 / 3; }
 .footer-group { display: flex; flex-direction: column; align-items: flex-start; }
-.footer-group h2 { margin-bottom: 4px; font-size: 14px; line-height: 24px; color: var(--blue); }
-.footer-group .footer-link { line-height: 38px; background-size: 0 1px; background-position-y: calc(100% - 7px); }
-.footer-end { display: flex; justify-content: space-between; align-items: center; margin-top: 36px; padding-top: 10px; border-top: 1px solid rgb(245 239 198 / 0.3); font-size: 14px; }
+.footer-group h2 { margin-bottom: 8px; font-size: 14px; line-height: 24px; color: var(--blue); }
+.footer-group .footer-link { line-height: 40px; background-size: 0 1px; background-position-y: calc(100% - 8px); }
+.footer-group .footer-link:last-child { margin-bottom: -8px; }
+.footer-end { grid-column: 1; grid-row: 2; align-self: end; display: flex; flex-wrap: wrap; gap: 0 32px; margin-top: 32px; font-size: 15px; line-height: 24px; }
+.footer-end .footer-link { line-height: 24px; background-position-y: calc(100% - 1px); }
 .footer-logo svg { display: block; height: 48px; width: auto; overflow: visible; }
 @media (hover: hover) {
   .footer-logo:hover path:first-child { transform: translateX(-7px); }
   .footer-logo:hover path:nth-last-child(-n + 2) { transform: translateX(7px); }
 }
 @media (max-width: 820px) {
-  .footer-invite { padding-top: 44px; }
-  .footer-invite > .button { margin-bottom: 48px; }
-  .footer-main { flex-wrap: wrap; gap: 28px 72px; }
-  .footer-logo { width: 100%; }
+  .footer-invite { padding-block: 44px; }
+  .footer-main { grid-template-columns: 1fr 1fr; grid-template-rows: none; gap: 32px 24px; padding-block: 40px 32px; }
+  .footer-logo, .footer-end { grid-column: 1 / -1; grid-row: auto; }
+  .footer-group { grid-row: auto; }
+  .footer-end { justify-content: space-between; margin-top: 0; padding-top: 20px; border-top: 1px solid rgb(245 239 198 / 0.3); }
 }
 
 /* ---------- Motion (see Motion.tsx) ---------- */
