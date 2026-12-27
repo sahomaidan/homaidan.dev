@@ -5,17 +5,11 @@ import type { Project } from "./types";
 export const bahrainFort: Project = {
   slug: "bahrain-fort",
   title: "Bahrain Fort",
-  tagline: "know what you are looking at",
+  tagline: "one place to plan a visit",
   tone: "red",
   kind: "website",
   origin: "Third project at General Assembly",
   card: {
-    meta: "Website, team project",
-    numbers: [
-      ["8", "visitor interviews"],
-      ["14", "places on the map"],
-      ["5", "user tests"],
-    ],
     cover: {
       src: asset("/covers/bahrain-fort.webp"),
       width: 1760,
