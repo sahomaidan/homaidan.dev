@@ -15,7 +15,7 @@ export const newProject: Project = {
   origin: "First project at General Assembly", // optional
   card: {
     meta: "Role, team, year",
-    summary: "One sentence for the home page.",
+    numbers: [["8", "interviews"], ["5", "user tests"]], // up to three, or use summary: "One sentence" instead
     cover: { src: asset("/covers/new-project.webp"), width: 1760, height: 1056, alt: "What the cover shows" },
   },
 
