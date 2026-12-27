@@ -53,12 +53,7 @@ export default function SiteFooter({ invite = false }: { invite?: boolean }) {
               </a>
             )}
           </div>
-          <div className="footer-end">
-            <p>© 2026 {site.name}</p>
-            <a className="footer-link" href="#top">
-              Back to top
-            </a>
-          </div>
+          <p className="footer-end">© 2026 {site.name}</p>
         </div>
       </div>
     </footer>

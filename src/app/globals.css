@@ -498,8 +498,7 @@ button { font: inherit; cursor: pointer; }
 .footer-group h2 { margin-bottom: 8px; font-size: 14px; line-height: 24px; color: var(--blue); }
 .footer-group .footer-link { line-height: 40px; background-size: 0 1px; background-position-y: calc(100% - 8px); }
 .footer-group .footer-link:last-child { margin-bottom: -8px; }
-.footer-end { grid-column: 1; grid-row: 2; align-self: end; display: flex; flex-wrap: wrap; gap: 0 32px; margin-top: 32px; font-size: 15px; line-height: 24px; }
-.footer-end .footer-link { line-height: 24px; background-position-y: calc(100% - 1px); }
+.footer-end { grid-column: 1; grid-row: 2; align-self: end; margin-top: 32px; font-size: 15px; line-height: 24px; }
 .footer-logo svg { display: block; height: 48px; width: auto; overflow: visible; }
 @media (hover: hover) {
   .footer-logo:hover path:first-child { transform: translateX(-7px); }
@@ -510,7 +509,7 @@ button { font: inherit; cursor: pointer; }
   .footer-main { grid-template-columns: 1fr 1fr; grid-template-rows: none; gap: 32px 24px; padding-block: 40px 32px; }
   .footer-logo, .footer-end { grid-column: 1 / -1; grid-row: auto; }
   .footer-group { grid-row: auto; }
-  .footer-end { justify-content: space-between; margin-top: 0; padding-top: 20px; border-top: 1px solid rgb(245 239 198 / 0.3); }
+  .footer-end { margin-top: 0; padding-top: 20px; border-top: 1px solid rgb(245 239 198 / 0.3); }
 }
 
 /* ---------- Motion (see Motion.tsx) ---------- */
